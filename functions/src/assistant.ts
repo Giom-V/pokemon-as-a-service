@@ -143,7 +143,7 @@ export const chatbot = functions.https.onCall(async (data: F.Chatbot.Req, contex
   `
   console.debug(data.contact, initialContactData)
   const model = genAI.getGenerativeModel({
-    model: "gemini-2.0-flash",
+    model: "gemini-2.5-flash",
     systemInstruction: initialContactData,
   })
   const generationConfig = {

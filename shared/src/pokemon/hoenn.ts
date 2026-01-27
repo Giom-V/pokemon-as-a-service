@@ -58,7 +58,7 @@ export const hoennBuilder = {
       ['Bulldoze', 'Synthesis'],
       ['Low Kick', 'Dragon Cheer'],
     ],
-    tiers: [, 'Lumiose DLC Cup'],
+    tiers: ['Lumiose DLC Cup'],
     shiny: 'WILD', weight: 21.6,
   }),
   'potw-254': ensurePkmnBuilder({
@@ -154,7 +154,7 @@ export const hoennBuilder = {
       ['Heat Wave', 'Bulldoze', 'Defog'],
       ['Mirror Move', 'Growl'],
     ],
-    tiers: [, 'Lumiose DLC Cup'],
+    tiers: ['Lumiose DLC Cup'],
     shiny: 'WILD', weight: 19.5,
   }),
   'potw-257': ensurePkmnBuilder({
@@ -251,7 +251,7 @@ export const hoennBuilder = {
       ['Bulldoze', 'Sludge Wave', 'Barrier'],
       ['Chilling Water', 'Rock Smash', 'Curse'],
     ],
-    tiers: [, 'Lumiose DLC Cup'],
+    tiers: ['Lumiose DLC Cup'],
     shiny: 'WILD', weight: 28,
   }),
   'potw-260': ensurePkmnBuilder({

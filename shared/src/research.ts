@@ -957,7 +957,9 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   VICTREBELLITE: legendsMegaQuest([P.Bellsprout, P.Weepinbell, P.Victreebel], 'victreebelite', 9),
   STARMIEITE: legendsMegaQuest([P.Staryu, P.Starmie], 'starmieite', 9),
   DRAGONITEITE: legendsMegaQuest([P.Dratini, P.Dragonair, P.Dragonite], 'dragoniteite', 9),
+  FROSLASSITE: legendsMegaQuest([P.Snorunt, P.Froslass], 'froslassite', 9),
   MALAMARITE: legendsMegaQuest([P.Inkay, P.Malamar], 'malamarite', 9),
+  BARBARACLEITE: legendsMegaQuest([P.Binacle, P.Barbaracle], 'barbaracleite', 9),
   HAWLUCHAITE: legendsMegaQuest([P.Hawlucha], 'hawluchaite', 9),
 }
 

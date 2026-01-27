@@ -73,7 +73,7 @@ export const johtoBuilder = {
     shadowMoves: ['Shadow Rush'],
     release: 'greatball',
     shiny: 'WILD', weight: 15.8,
-    tiers: [, 'Lumiose Cup', 'Lumiose DLC Cup'],
+    tiers: ['Lumiose Cup', 'Lumiose DLC Cup'],
   }),
   "potw-154": ensurePkmnBuilder({
     "spAttack": 83,
@@ -308,7 +308,7 @@ export const johtoBuilder = {
     shadowMoves: ['Shadow Rush'],
     release: 'greatball',
     shiny: 'WILD', weight: 25,
-    tiers: [, 'Lumiose Cup', 'Lumiose DLC Cup'],
+    tiers: ['Lumiose Cup', 'Lumiose DLC Cup'],
   }),
   "potw-160": ensurePkmnBuilder({
     "spAttack": 79,
@@ -2763,7 +2763,7 @@ export const johtoBuilder = {
       ['Ice Shard', 'Hail'],
       ['Seed Bomb', 'Leech Seed'],
       ['Blizzard', 'Bestow'],
-      ['Freeze-Dry', 'Chilling Water', 'Destiny Bond'],
+      ['Chilling Water', 'Destiny Bond'],
     ],
     shadowMoves: ['Shadow Rush'],
     "spAttack": 65,

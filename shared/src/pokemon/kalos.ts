@@ -594,7 +594,7 @@ export const kalosBuilder = {
   /* Defined as separate because it cannot evolve */
   'potw-670-eternal': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
-    tiers: [, 'Lumiose Cup', 'Lumiose DLC Cup'], shiny: 'FALSE', release: 'ultraball', weight: 0.9,
+    tiers: ['Lumiose Cup', 'Lumiose DLC Cup'], shiny: 'FALSE', release: 'ultraball', weight: 0.9,
     eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
     hp: 54, attack: 65, defense: 67, spAttack: 125, spDefense: 128, speed: 92,

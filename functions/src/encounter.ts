@@ -5285,7 +5285,7 @@ export const ENCOUNTERS: EncounterTable = {
     ).filter(
       badge => {
         // const canBeShiny = TeamsBadge.match(badge, SHINY_LIST, MATCH_REQS).match
-        return !invalidList.includes(badge)
+        return !invalidList.includes(badge.toSimpleString())
         // return canBeShiny && !invalidList.includes(badge)
       })
     return {

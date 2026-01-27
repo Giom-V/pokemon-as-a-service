@@ -92,10 +92,10 @@ export type PwtTrainer =
   // Hisui
   'Adaman' | 'Mai' | 'Arezu' | 'Melli' | 'Sabi' |
   'Irida' | 'Lian' | 'Gaeric' |
-  'Akari' | 'Kamado' | 'Volo'
+  'Akari' | 'Kamado' | 'Volo' |
   // // 'Clover' | 'Coin' | 'Charm' (not enough pkmn)
   // Lumiose
-  // 'Zach' | 'Yvon' | 'Xavi' | 'Rintaro' | 'Vinnie' |
+  'Zach' | 'Yvon' | 'Xavi' | 'Rintaro' | 'Vinnie' //|
   // 'Tarragon' | 'Canari' | 'Gwynn' | 'Ivor' | 'Philippe' | 'Corbeau' |
   // 'Lebanne' | 'Jacinthe' | 'Griselle' | 'Grisham' |
   // 'Taunie' | 'Lida' | 'Naveen'
@@ -1465,6 +1465,31 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Another victory for my collection!",
     defeat: "I need to seek out stronger opponents...",
   },
+  Zach: {
+    intro: "I love taxing people around, but now it's time to battle!",
+    victory: "Cars are forever",
+    defeat: "I guess I need to drive more carefully...",
+  },
+  Yvon: {
+    intro: "Let's see if you can handle my tricks.",
+    victory: "Trickery triumphs!",
+    defeat: "I need to sharpen my tricks...",
+  },
+  Xavi: {
+    intro: "I'm gonna school you!",
+    victory: "Class dismissed!",
+    defeat: "I need to study more...",
+  },
+  Rintaro: {
+    intro: "Want a taste of my battle skills?",
+    victory: "Delicious victory!",
+    defeat: "I need to cook up a better strategy...",
+  },
+  Vinnie: {
+    intro: "I dedicate this battle to my daughter.",
+    victory: "For my daughter!",
+    defeat: "I need to be a better role model...",
+  },
 }
 
 type TPwtSelection = {
@@ -2523,7 +2548,27 @@ export const PwtSelections: TPwtSelection = {
   Volo: {
     trainerClass: ['ELITE_VILLAIN', 'HISUI'],
     requirement: CATCH_CHARM_SWSH,
-  }
+  },
+  Zach: {
+    trainerClass: ['RISING_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Yvon: {
+    trainerClass: ['RISING_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Xavi: {
+    trainerClass: ['RISING_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Rintaro: {
+    trainerClass: ['RISING_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Vinnie: {
+    trainerClass: ['RISING_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
 }
 
 type TPwtBattle = {
@@ -11716,7 +11761,7 @@ export const PwtBattles: TPwtBattle = {
     prizes: {
       pokegearId: gold10P('PKGR_AKARI', 'PKGR_AKARI_GOLD'),
     }
-  },/*
+  },
   Zach: {
     allPokemon: [{
       species: Pokemon(P.Slowpoke),
@@ -11724,7 +11769,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Pidgey),
     },{
       species: Pokemon(P.Pikachu),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_ZACH', 'PKGR_ZACH_GOLD'),
+    }
   },
   Yvon: {
     allPokemon: [{
@@ -11737,7 +11785,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Trevenant, {variant:1}),
     },{
       species: Pokemon(P.Vivillon, {variant:1,form:'meadow'}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_YVON', 'PKGR_YVON_GOLD'),
+    }
   },
   Xavi: {
     allPokemon: [{
@@ -11750,7 +11801,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Alakazam, {variant:2}),
     },{
       species: Pokemon(P.Furfrou, {variant:2}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_XAVI', 'PKGR_XAVI_GOLD'),
+    }
   },
   Rintaro: {
     allPokemon: [{
@@ -11763,7 +11817,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Umbreon, {variant:3}),
     },{
       species: Pokemon(P.Espeon, {variant:3}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_RINTARO', 'PKGR_RINTARO_GOLD'),
+    }
   },
   Vinnie: {
     allPokemon: [{
@@ -11777,8 +11834,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Drampa, {variant:4}),
       heldItem: 'drampaite',
-    },]
-  },
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_VINNIE', 'PKGR_VINNIE_GOLD'),
+    }
+  },/*
   Tarragon: {
     allPokemon: [{
       species: Pokemon(P.Hippowdon, {variant:1}),
@@ -14404,7 +14464,57 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     suggestedPrompts: ['Ask me about Pokémon'],
     systemPrompt: buildSystemPrompt('Volo',
         `A traveling merchant and member of the Gingko Guild in Hisui.`)
-  }
+  },
+  PKGR_ZACH: {
+    key: 'zach', name: 'Zach', subtitle: 'Lumiose Citizen',
+    body: 'A citizen of Lumiose City.',
+    color: 'silver', image: '/images/sprites/trading/zach-silver.png',
+    pic: '/images/sprites/quests/face-zach.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Zach',
+        `A citizen of Lumiose City in Kalos.`)
+  },
+  PKGR_YVON: {
+    key: 'yvon', name: 'Yvon', subtitle: 'Lumiose Citizen',
+    body: 'A citizen of Lumiose City.',
+    color: 'silver', image: '/images/sprites/trading/yvon-silver.png',
+    pic: '/images/sprites/quests/face-yvon.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Yvon',
+        `A citizen of Lumiose City in Kalos.`)
+  },
+  PKGR_XAVI: {
+    key: 'xavi', name: 'Xavi', subtitle: 'Lumiose Citizen',
+    body: 'A citizen of Lumiose City.',
+    color: 'silver', image: '/images/sprites/trading/xavi-silver.png',
+    pic: '/images/sprites/quests/face-xavi.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Xavi',
+        `A citizen of Lumiose City in Kalos.`)
+  },
+  PKGR_RINTARO: {
+    key: 'rintaro', name: 'Rintaro', subtitle: 'Lumiose Citizen',
+    body: 'A citizen of Lumiose City.',
+    color: 'silver', image: '/images/sprites/trading/rintaro-silver.png',
+    pic: '/images/sprites/quests/face-rintaro.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Rintaro',
+        `A citizen of Lumiose City in Kalos.`)
+  },
+  PKGR_VINNIE: {
+    key: 'vinnie', name: 'Vinnie', subtitle: 'Lumiose Citizen',
+    body: 'A citizen of Lumiose City.',
+    color: 'silver', image: '/images/sprites/trading/vinnie-silver.png',
+    pic: '/images/sprites/quests/face-vinnie.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Vinnie',
+        `A citizen of Lumiose City in Kalos.`)
+  },
   /*
   */
 }
@@ -15014,6 +15124,11 @@ TradingCardRegistry['PKGR_VOLO_GOLD'] = buildGoldCard('PKGR_VOLO',
   undefined,
   '/images/sprites/trading/volo-gold.png'
 )
+TradingCardRegistry['PKGR_ZACH_GOLD'] = buildGoldCard('PKGR_ZACH')
+TradingCardRegistry['PKGR_YVON_GOLD'] = buildGoldCard('PKGR_YVON')
+TradingCardRegistry['PKGR_XAVI_GOLD'] = buildGoldCard('PKGR_XAVI')
+TradingCardRegistry['PKGR_RINTARO_GOLD'] = buildGoldCard('PKGR_RINTARO')
+TradingCardRegistry['PKGR_VINNIE_GOLD'] = buildGoldCard('PKGR_VINNIE')
 
 
 

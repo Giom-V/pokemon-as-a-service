@@ -264,7 +264,7 @@ export const sinnohBuilder = {
   'potw-396': ensurePkmnBuilder({
     species: 'Starly', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
-    tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD', weight: 2,
+    tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 2,
     pokedex: `They flock in great numbers. Though small, they flap their wings with great power.`,
     eggBase: 'potw-396', eggGroup: ['Flying'], eggCycles: 15,
     levelTo: 'potw-397', levelAt: 14,
@@ -289,7 +289,7 @@ export const sinnohBuilder = {
   'potw-397': ensurePkmnBuilder({
     species: 'Staravia', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
-    shiny: 'WILD', tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], weight: 15.5,
+    shiny: 'WILD', tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], weight: 15.5,
     pokedex: `It flies around forests and fields in search of bug Pokémon. It stays within a huge flock.`,
     eggBase: 'potw-396', eggGroup: ['Flying'], eggCycles: 15,
     levelTo: 'potw-398', levelAt: 34,
@@ -314,7 +314,7 @@ export const sinnohBuilder = {
   'potw-398': ensurePkmnBuilder({
     species: 'Staraptor', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 24.9,
     pokedex: `It has a savage nature. It will courageously challenge foes that are much larger.`,
     eggBase: 'potw-396', eggGroup: ['Flying'], eggCycles: 15,
@@ -1479,7 +1479,7 @@ export const sinnohBuilder = {
   'potw-433': ensurePkmnBuilder({
     species: 'Chingling',
     type1: 'Psychic',
-    tiers: ['Tiny Cup', 'Sky Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD', levelTo: 'potw-358', weight: 0.6,
+    tiers: ['Tiny Cup', 'Sky Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', levelTo: 'potw-358', weight: 0.6,
     pokedex: `It emits cries by agitating an orb at the back of its throat. It moves with flouncing hops.`,
     eggBase: 'potw-358', eggGroup: ['Undiscovered'], eggCycles: 25,
     hp: 45, attack: 30, defense: 50, spAttack: 65, spDefense: 50, speed: 45,
@@ -1644,7 +1644,7 @@ export const sinnohBuilder = {
   'potw-439': ensurePkmnBuilder({
     species: 'Mime Jr.',
     type1: 'Psychic', type2: 'Fairy',
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD', levelTo: 'potw-122', weight: 13,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', levelTo: 'potw-122', weight: 13,
     pokedex: `It habitually mimics foes. Once mimicked, the foe cannot take its eyes off this Pokémon.`,
     eggBase: 'potw-122', eggGroup: [], eggCycles: 25,
     hp: 20, attack: 25, defense: 45, spAttack: 70, spDefense: 90, speed: 60,
@@ -2649,7 +2649,7 @@ export const sinnohBuilder = {
   'potw-474': ensurePkmnBuilder({
     species: 'Porygon-Z',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD', weight: 34,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 34,
     pokedex: `Additional software was installed to make it a better Pokémon. It began acting oddly, however.`,
     eggBase: 'potw-137', eggGroup: ['Mineral'], eggCycles: 20,
     hp: 85, attack: 80, defense: 70, spAttack: 135, spDefense: 75, speed: 90,
@@ -2802,7 +2802,7 @@ export const sinnohBuilder = {
     species: 'Rotom',
     syncableForms: ['fan', 'frost', 'heat', 'mow', 'wash'], needForm: false,
     type1: 'Electric', type2: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD', weight: 0.3,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 0.3,
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'], eggCycles: 20,
     hp: 50, attack: 50, defense: 77, spAttack: 95, spDefense: 77, speed: 91,
@@ -2827,7 +2827,7 @@ export const sinnohBuilder = {
   'potw-479-fan': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD', weight: 0.3,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 0.3,
     pokedex: `In this form, Rotom applies its new power over wind to its love of pranks. It will happily blow away any important documents it can find.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'], eggCycles: 20,
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2851,7 +2851,7 @@ export const sinnohBuilder = {
   'potw-479-frost': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD', weight: 0.3,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 0.3,
     pokedex: `Rotom assumes this form when it takes over a refrigerator powered by a special motor. It battles by spewing cold air.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'], eggCycles: 20,
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2875,7 +2875,7 @@ export const sinnohBuilder = {
   'potw-479-heat': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Fire',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD', weight: 0.3,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 0.3,
     pokedex: `This Rotom has possessed a convection microwave oven that uses a special motor. It also has a flair for manipulating flames.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'], eggCycles: 20,
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2899,7 +2899,7 @@ export const sinnohBuilder = {
   'potw-479-mow': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD', weight: 0.3,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 0.3,
     pokedex: `This is Rotom after it's seized control of a lawn mower that has a special motor. As it mows down grass, it scatters the clippings everywhere.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'], eggCycles: 20,
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2923,7 +2923,7 @@ export const sinnohBuilder = {
   'potw-479-wash': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD', weight: 0.3,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 0.3,
     pokedex: `This form of Rotom enjoys coming up with water-based pranks. Be careful with it if you don't want your room flooded.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'], eggCycles: 20,
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -3091,7 +3091,7 @@ export const sinnohBuilder = {
     species: 'Heatran',
     type1: 'Fire', type2: 'Steel',
     release: 'ultraball', rarity: 'LEGENDARY',
-    tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'SYNCABLE', weight: 430, eggCycles: -1,
+    tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'SYNCABLE', weight: 430, eggCycles: -1,
     pokedex: `It dwells in volcanic caves. It digs in with its cross-shaped feet to crawl on ceilings and walls.`,
     hp: 91, attack: 90, defense: 106, spAttack: 130, spDefense: 106, speed: 77,
     move: ['Magma Storm', 'Iron Head'],
@@ -3308,7 +3308,7 @@ export const sinnohBuilder = {
   'potw-491': ensurePkmnBuilder({
     species: 'Darkrai',
     type1: 'Dark',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', rarity: 'MYTHICAL', weight: 50.5, eggCycles: -1,
     pokedex: `It can lull people to sleep and make them dream. It is active during nights of the new moon.`,
     hp: 70, attack: 90, defense: 90, spAttack: 135, spDefense: 90, speed: 125,

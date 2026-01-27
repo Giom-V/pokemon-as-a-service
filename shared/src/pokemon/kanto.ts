@@ -538,7 +538,7 @@ export const kantoBuilder = {
     speed: 35,
     release: 'greatball',
     shiny: 'WILD', weight: 10,
-    tiers: [, 'Lumiose Cup', 'Lumiose DLC Cup'],
+    tiers: ['Lumiose Cup', 'Lumiose DLC Cup'],
   }),
   "potw-015": ensurePkmnBuilder({
     type2: "Poison",
@@ -4644,7 +4644,7 @@ export const kantoBuilder = {
     ],
     shadowMoves: ['Shadow Storm', 'Shadow Shed'],
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup', 'Crown Cup',, 'Lumiose DLC Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup', 'Crown Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 54.5,
     needForm: false, syncableForms: ['galarian'],
   }),
