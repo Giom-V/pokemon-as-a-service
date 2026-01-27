@@ -965,6 +965,7 @@ export const unovaBuilder = {
       ['Draining Kiss', 'Baby-Doll Eyes'],
       ['Zen Headbutt', 'Sweet Kiss'],
       ['Dazzling Gleam', 'Icy Wind', 'Refresh'],
+      ['Power-Up Punch', 'Growl'],
     ],
     mega: {
       type2: 'Fairy',

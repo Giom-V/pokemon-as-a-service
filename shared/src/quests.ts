@@ -1627,13 +1627,13 @@ const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === NOVEMBER &&
-    legendaryDate.getUTCDate() <= 21
+  return legendaryDate.getUTCMonth() === JANUARY &&
+    legendaryDate.getUTCDate() <= 31
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'loyalThree2',
   badge: 'potw-1014-shiny',
   boss: Potw(P.Okidogi, {shiny: true, var: 2}),

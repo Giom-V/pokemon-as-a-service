@@ -2763,6 +2763,7 @@ export const johtoBuilder = {
       ['Ice Shard', 'Hail'],
       ['Seed Bomb', 'Leech Seed'],
       ['Blizzard', 'Bestow'],
+      ['Freeze-Dry', 'Chilling Water', 'Destiny Bond'],
     ],
     shadowMoves: ['Shadow Rush'],
     "spAttack": 65,
