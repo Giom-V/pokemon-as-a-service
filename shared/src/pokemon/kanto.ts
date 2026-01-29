@@ -686,6 +686,7 @@ export const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Sky Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 39.5,
+    syncableForms: ['alpha'], needForm: false,
     mega: {
       attack: 80, defense: 80, spAttack: 135, spDefense: 80, speed: 121, weight: 50.5,
       move: ['Hurricane', 'Razor Wind'],

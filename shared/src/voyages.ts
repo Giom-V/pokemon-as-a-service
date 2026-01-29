@@ -5,7 +5,7 @@ import { CATCH_CHARM_SM, CATCH_CHARM_SV, CATCH_CHARM_SWSH, LegendaryQuest, requi
 import { WeatherType } from "./locations-list";
 import { get } from "./pokemon";
 import { BadgeId, PokemonForm, PokemonId, Type } from "./pokemon/types";
-import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS, MOCHI, BOTTLECAPS, SWEETS, GALAR_INGREDIENTS, TERA_SHARDS, TYPE_XY_ITEMS } from "./prizes";
+import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS, MOCHI, BOTTLECAPS, SWEETS, GALAR_INGREDIENTS, TERA_SHARDS, TYPE_XY_ITEMS, LUMIOSE_ITEMS, HYPERDIMENSION_ITEMS } from "./prizes";
 import { ItemId } from "./items-list";
 import * as P from './gen/type-pokemon'
 import { Users } from './server-types'
@@ -58,6 +58,11 @@ export enum Leg {
   PLAZAROUGE = 64,
   PLAZAJAUNE = 65,
   PLAZACENTR = 66,
+  /* For Hyperspace */
+  HYPERSPACE_HOLE = 71,
+  HYPERSPACE_ROOFTOPS = 72,
+  HYPERSPACE_SEWERS = 73,
+  HYPERSPACE_PARK = 74,
 }
 
 export const LegLabels: Record<Leg, string> = {
@@ -91,12 +96,16 @@ export const LegLabels: Record<Leg, string> = {
   [Leg.BIOMECOASTAL]: 'Catch in Coastal Biome',
   [Leg.BIOMESAVANNA]: 'Catch in Savanna Biome',
   [Leg.BIOMEPOLAR]: 'Catch in Polar Biome',
-  [Leg.PLAZAVERT]: 'Catch in Vert Plaza',
-  [Leg.PLAZABLEU]: 'Catch in Bleu Plaza',
-  [Leg.PLAZAMAGENTA]: 'Catch in Magenta Plaza',
-  [Leg.PLAZAROUGE]: 'Catch in Rouge Plaza',
-  [Leg.PLAZAJAUNE]: 'Catch in Jaune Plaza',
+  [Leg.PLAZAVERT]: 'Catch in Vert District',
+  [Leg.PLAZABLEU]: 'Catch in Bleu District',
+  [Leg.PLAZAMAGENTA]: 'Catch in Magenta District',
+  [Leg.PLAZAROUGE]: 'Catch in Rouge District',
+  [Leg.PLAZAJAUNE]: 'Catch in Jaune District',
   [Leg.PLAZACENTR]: 'Search in Centrico Plaza',
+  [Leg.HYPERSPACE_HOLE]: 'Explore the Hyperspace Hole',
+  [Leg.HYPERSPACE_ROOFTOPS]: 'Explore the Hyperspace Rooftops',
+  [Leg.HYPERSPACE_SEWERS]: 'Explore the Hyperspace Sewers',
+  [Leg.HYPERSPACE_PARK]: 'Search the Hyperspace Park',
 }
 
 export enum State {
@@ -1843,47 +1852,126 @@ export const Voyages = {
     label: 'Lumiose City',
     description: 'You have arrived in a grand city, with energetic Pokémon around every corner.',
     typePrimary: 'Electric', typeSecondary: ['Flying', 'Fire'], scoreStat: 'spAttack',
-    buckets: [0, 188, 381, 570], map: lumioseMap,
+    buckets: [0, 195, 397, 593], map: lumioseMap,
     items: [[], [], [], []],
     rareitems: [['shaloursable'],['shaloursable'],['shaloursable'],['shaloursable']],
     pokemon: [[], [], [], []],
     weatherPokemon: {
-      Cloudy: [P.Pancham],
-      'Diamond Dust': [],
+      Cloudy: [P.Inkay],
+      'Diamond Dust': [P.Froakie],
       Fog: [P.Espurr],
-      'Heat Wave': [P.Skiddo],
+      'Heat Wave': [P.Fennekin],
       Rain: [P.Skrelp],
-      Sandstorm: [P.Sandile],
-      Snow: [],
-      Sunny: [P.Litleo],
-      Thunderstorm: [P.Emolga],
-      Windy: [],
+      Sandstorm: [P.Binacle],
+      Snow: [P.Froakie],
+      Sunny: [P.Chespin],
+      Thunderstorm: [P.Heliolisk],
+      Windy: [P.Hawlucha],
     },
     legItems: {
-      [Leg.PLAZACENTR]: ['zygardecell', ...TYPE_XY_ITEMS],
+      [Leg.PLAZACENTR]: ['zygardecell', ...TYPE_XY_ITEMS, ...LUMIOSE_ITEMS],
     },
     legPokemon: {
-      [Leg.PLAZAVERT]: [P.Ekans, P.Absol, P.Hippopotas],
-      [Leg.PLAZABLEU]: [P.Pikachu, P.Magikarp, P.Ralts],
-      [Leg.PLAZAMAGENTA]: [P.Bellsprout, P.Eevee],
-      [Leg.PLAZAROUGE]: [P.Onix, P.Dratini],
-      [Leg.PLAZAJAUNE]: [P.Staryu, P.Spinarak, P.Fletchling],
+      [Leg.PLAZAVERT]: [
+        P.Bellsprout, P.Chikorita, P.Skiddo, P.Spinarak, P.Pansage,
+      ],
+      [Leg.PLAZABLEU]: [
+        P.Dratini, P.Totodile, P.Litwick, P.Golett, P.Panpour,
+      ],
+      [Leg.PLAZAMAGENTA]: [
+        P.Cleffa, P.Spritzee, P.Swirlix, P.Slowpoke, P.Audino
+      ],
+      [Leg.PLAZAROUGE]: [
+        P.Tepig, P.Venipede, P.Fletchling, P.Magikarp, P.Pansear,
+      ],
+      [Leg.PLAZAJAUNE]: [
+        P.Pichu, P.Starmie, P.Snorunt, P.Scraggy, P.Mareep,
+      ],
     },
     bosses: [
-      // TODO: Enable these to be mega bosses or Alphas
-      [P.Pinsir, P.Heracross],
-      [P.Goodra, P.Noivern, P.Florges],
+      [P.Goodra, P.Noivern, P.Tyranitar, P.Aggron],
+      [Potw(P.Pidgeot, {form: 'alpha'})],
     ],
     unlocked: {
-      hints: [/*{
-        completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
-        msg: 'Are you familiar with the starter Pokémon of Paldea?'
+      hints: [{
+        completed: simpleRequirePotw(P.Meganium),
+        msg: 'The aroma that rises from the petals of this Pokémon contains a substance that calms aggressive feelings.'
+      }, {
+        completed: simpleRequirePotw(P.Emboar),
+        msg: 'This Pokémon has mastered fast and powerful fighting moves. It grows a beard of fire.'
+      }, {
+        completed: simpleRequirePotw(P.Feraligatr),
+        msg: 'This Pokémon usually moves slowly, but it goes at blinding speed when it attacks and bites prey.'
       }, {
         completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
         msg: 'Become an expert on the Pokémon of Paldea.'
-      }*/{
-        completed: (r) => r.id === 'fleker' || r.id === 'veXJXuNwZ7RsUXV6tQqWjboQOy03',
-        msg: 'In testing.'
+      }, {
+        completed: requireItem('dragoniteite'),
+        msg: 'This recently discovered stone can be used to Mega Evolve Dragonite.'
+      }]
+    }
+  }),
+  HYPERSPACE: assert<Voyage>({
+    label: 'Hyperspace',
+    description: 'You are in a strange world that Hoopa found.',
+    typePrimary: 'Dragon', typeSecondary: ['Ice', 'Bug'], scoreStat: 'spDefense',
+    buckets: [0, 196, 399, 596], map: lumioseMap,
+    items: [[], [], [], []],
+    rareitems: [['dragoniteite'],['dragoniteite'],['dragoniteite'],['dragoniteite']],
+    pokemon: [[], [], [], []],
+    weatherPokemon: {
+      Cloudy: [P.Inkay],
+      'Diamond Dust': [P.Froakie],
+      Fog: [P.Espurr],
+      'Heat Wave': [P.Fennekin],
+      Rain: [P.Skrelp],
+      Sandstorm: [P.Binacle],
+      Snow: [P.Froakie],
+      Sunny: [P.Chespin],
+      Thunderstorm: [P.Heliolisk],
+      Windy: [P.Hawlucha],
+    },
+    legItems: {
+      [Leg.HYPERSPACE_PARK]: [...TYPE_XY_ITEMS, ...LUMIOSE_ITEMS, ...HYPERDIMENSION_ITEMS],
+    },
+    legPokemon: {
+      [Leg.HYPERSPACE_HOLE]: [
+        P.Cubone, P.Porygon, P.Capsakid, P.Tinkatink, P.Cyclizar,
+        P.Sandygast, P.Kecleon, P.Flamigo, P.Frigibax, P.Indeedee,
+        P.Purrloin, P.Sawk, P.Throh, P.Nickit, P.Clobbopus,
+        P.Fidough, P.Spoink, P.Crabrawler, P.Charcadet, P.Maschiff,
+      ],
+      [Leg.HYPERSPACE_ROOFTOPS]: [
+        P.Mankey, P.Farfetchd, P.Chingling, P.Munna, P.Wimpod,
+        P.Rookidee, P.Igglybuff, P.Starly, P.Squawkabilly, P.Zubat,
+      ],
+      [Leg.HYPERSPACE_SEWERS]: [
+        P.Meowth, P.Glimmet, P.Rotom, P.Greavard, P.Cryogonal,
+        P.Dondozo, P.Tatsugiri, P.Feebas, P.Yamask, P.Golett,
+        P.Nacli, P.Gulpin, P.Toxel, P.Shroodle,
+        Potw(P.Gimmighoul, {form:'chest'}), Potw(P.Qwilfish, {form:'hisuian'}),
+      ],
+    },
+    bosses: [
+      [P.Sceptile, P.Blaziken, P.Swampert, P.Baxcalibur, P.Perrserker, P.Sirfetchd, P.Annihilape],
+      [Potw(P.Raichu, {form: 'alpha'})],
+    ],
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotw(P.Meganium),
+        msg: 'The aroma that rises from the petals of this Pokémon contains a substance that calms aggressive feelings.'
+      }, {
+        completed: simpleRequirePotw(P.Emboar),
+        msg: 'This Pokémon has mastered fast and powerful fighting moves. It grows a beard of fire.'
+      }, {
+        completed: simpleRequirePotw(P.Feraligatr),
+        msg: 'This Pokémon usually moves slowly, but it goes at blinding speed when it attacks and bites prey.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Become an expert on the Pokémon of Paldea.'
+      }, {
+        completed: requireItem('zygardeite'),
+        msg: 'This recently discovered stone can be used to Mega Evolve Zygarde.'
       }]
     }
   }),
