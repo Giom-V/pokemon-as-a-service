@@ -440,7 +440,11 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
   if (leg === Leg.ITEM) {
     // 3 pulls from the regular items pool
     for (let i = 0; i < 3; i++) {
-      prizes.push(randomItem(voyageDb.items[bucket]))
+      const itemPool = voyageDb.items[bucket]
+      if (itemPool.length === 0) {
+        itemPool.push('oran') // default
+      }
+      prizes.push(randomItem(itemPool))
     }
   } else if (leg === Leg.RARE_ITEM) {
     // 2 pulls from the rare items pool
@@ -451,9 +455,9 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
     // 1 pull from the Pokemon pool
     const pool = [...voyageDb.pokemon[bucket]]
     pool.push(...voyageDb.weatherPokemon[weather])
-    if (voyageDb.label === 'Area Zero') {
-      console.debug('voyage pool', pool)
-    }
+    // if (voyageDb.label === 'Area Zero') {
+    //   console.debug('voyage pool', pool)
+    // }
     if (pool.length === 0) {
       // For some reason, the player is in a Leg that should not be valid
       // If we don't have something in the pool, they will break the voyage
@@ -467,10 +471,12 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
     Leg.RICEFIELD, Leg.APPLEFIELD, Leg.CRYSTALLAKE, Leg.TIMELESSFOREST,
     Leg.BIOMECANYON, Leg.BIOMECOASTAL, Leg.BIOMESAVANNA, Leg.BIOMEPOLAR,
     Leg.PLAZAVERT, Leg.PLAZABLEU, Leg.PLAZAMAGENTA, Leg.PLAZAROUGE, Leg.PLAZAJAUNE,
+    Leg.HYPERSPACE_HOLE, Leg.HYPERSPACE_ROOFTOPS, Leg.HYPERSPACE_SEWERS,
   ].includes(leg)) {
     pushCustomPokemon(leg, voyageDb, weather, caught)
   } else if ([
     Leg.GREENGRASSBERRY, Leg.METALCHECK, Leg.DIVE, Leg.PLAZACENTR,
+    Leg.HYPERSPACE_PARK,
   ].includes(leg)) {
     pushCustomItems(leg, voyageDb, prizes)
   } else {
@@ -609,6 +615,7 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
     // Update our voyage
     voyage.state = State.COMPLETE
     voyage.claimList = voyage.playerList // Everyone needs to claim.
+    console.log(`update Voyage ${voyageId} with ${JSON.stringify(voyage)}`)
     t.update<Doc>(voyageRef, voyage)
 
     return {voyage, voyageDb, boss}
