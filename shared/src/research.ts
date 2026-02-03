@@ -958,9 +958,11 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   STARMIEITE: legendsMegaQuest([P.Staryu, P.Starmie], 'starmieite', 9),
   DRAGONITEITE: legendsMegaQuest([P.Dratini, P.Dragonair, P.Dragonite], 'dragoniteite', 9),
   FROSLASSITE: legendsMegaQuest([P.Snorunt, P.Froslass], 'froslassite', 9),
+  CHANDELUREITE: legendsMegaQuest([P.Litwick, P.Lampent, P.Chandelure], 'chandelureite', 9),
   MALAMARITE: legendsMegaQuest([P.Inkay, P.Malamar], 'malamarite', 9),
   BARBARACLEITE: legendsMegaQuest([P.Binacle, P.Barbaracle], 'barbaracleite', 9),
   HAWLUCHAITE: legendsMegaQuest([P.Hawlucha], 'hawluchaite', 9),
+  FALINKSITE: legendsMegaQuest([P.Falinks], 'falinksite', 9),
 }
 
 function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {

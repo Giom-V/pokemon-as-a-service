@@ -1984,6 +1984,7 @@ export const paldeaBuilder = {
       ['Heavy Slam', 'Roar'],
       ['Earth Power', 'Throat Chop', 'Scary Face'],
       ['Earthquake', 'Rock Slide', 'Rest'],
+      ['Supercell Slam', 'Stealth Rock'],
     ],
   }),
   'potw-985': ensurePkmnBuilder({
@@ -2121,6 +2122,7 @@ export const paldeaBuilder = {
       ['Earth Power', 'Zen Headbutt', 'Scary Face'],
       ['Earthquake', 'Rock Slide', 'Rest'],
       // var3 should all have E-Terrain/S-Day
+      ['Ice Spinner', 'Stealth Rock'],
     ],
   }),
   'potw-991': ensurePkmnBuilder({

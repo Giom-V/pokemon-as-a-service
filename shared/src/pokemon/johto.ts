@@ -803,6 +803,7 @@ export const johtoBuilder = {
       ['Surf', 'Fly'],
       ['Signal Beam', 'Charm'],
       ['Discharge', 'Disarming Voice', 'Celebrate'],
+      ['Alluring Voice', 'Happy Hour'],
     ],
     "spDefense": 35,
     "spAttack": 35,

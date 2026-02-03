@@ -123,6 +123,7 @@ export const hisuiBuilder = {
       ['Blast Burn', 'Extrasensory', 'Will-O-Wisp'],
       ['Fire Pledge', 'Throat Chop', 'Captivate'],
       ['Eruption', 'Swift', 'Double Team'],
+      ['Burn Up', 'Seismic Toss', 'Roar'],
     ],
   }),
   'potw-211-hisuian': ensurePkmnBuilder({
@@ -201,6 +202,7 @@ export const hisuiBuilder = {
       ['Megahorn', 'Swords Dance'],
       ['Hydro Cannon', 'Air Slash', 'Screech'],
       ['Surf', 'Hidden Power_Ground', 'Taunt'],
+      ['Aqua Cutter', 'Dragon Tail', 'Block'],
     ],
   }),
   'potw-549-hisuian': ensurePkmnBuilder({
@@ -225,6 +227,7 @@ export const hisuiBuilder = {
       ['Axe Kick', 'Poison Jab', 'Sleep Powder'],
       ['Vacuum Wave', 'Acrobatics', 'Sunny Day'],
       ['Petal Blizzard', 'Metronome', 'Aromatherapy'],
+      ['Alluring Voice', 'Teeter Dance'],
     ],
   }),
   'potw-550-white_stripe': ensurePkmnBuilder({
@@ -418,6 +421,7 @@ export const hisuiBuilder = {
       ['Frenzy Plant', 'Steel Wing', 'Grassy Terrain'],
       ['Seed Bomb', 'Hidden Power_Ice', 'Defog'],
       ['Swift', 'Bulk Up'],
+      ['Sucker Punch', 'Curse'],
     ],
   }),
   'potw-483-origin': ensurePkmnBuilder({

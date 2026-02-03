@@ -95,8 +95,9 @@ export type PwtTrainer =
   'Akari' | 'Kamado' | 'Volo' |
   // // 'Clover' | 'Coin' | 'Charm' (not enough pkmn)
   // Lumiose
-  'Zach' | 'Yvon' | 'Xavi' | 'Rintaro' | 'Vinnie' //|
-  // 'Tarragon' | 'Canari' | 'Gwynn' | 'Ivor' | 'Philippe' | 'Corbeau' |
+  'Zach' | 'Yvon' | 'Xavi' | 'Rintaro' | 'Vinnie' |
+  'Tarragon' | 'Canari'
+  // //| 'Gwynn' | 'Ivor' | 'Philippe' | 'Corbeau' |
   // 'Lebanne' | 'Jacinthe' | 'Griselle' | 'Grisham' |
   // 'Taunie' | 'Lida' | 'Naveen'
 
@@ -1490,6 +1491,16 @@ export const PwtDialogs: TPwtDialog = {
     victory: "For my daughter!",
     defeat: "I need to be a better role model...",
   },
+  Tarragon: {
+    intro: "I'm going to outrank you!",
+    victory: "My battles have climbed to new heights.",
+    defeat: "I feel I've fallen hard.",
+  },
+  Canari: {
+    intro: "Let's do this quickly.",
+    victory: "Time to go back to gaming.",
+    defeat: "Maybe I'll have better luck playing games.",
+  }
 }
 
 type TPwtSelection = {
@@ -2567,6 +2578,14 @@ export const PwtSelections: TPwtSelection = {
   },
   Vinnie: {
     trainerClass: ['RISING_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Tarragon: {
+    trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Canari: {
+    trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
     requirement: CATCH_CHARM_SV,
   },
 }
@@ -11838,7 +11857,7 @@ export const PwtBattles: TPwtBattle = {
     prizes: {
       pokegearId: gold10P('PKGR_VINNIE', 'PKGR_VINNIE_GOLD'),
     }
-  },/*
+  },
   Tarragon: {
     allPokemon: [{
       species: Pokemon(P.Hippowdon, {variant:1}),
@@ -11851,7 +11870,10 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Excadrill, {variant:1}),
       heldItem: 'excadrillite',
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_TARRAGON', 'PKGR_TARRAGON_GOLD'),
+    }
   },
   Canari: {
     allPokemon: [{
@@ -11867,8 +11889,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Eelektross, {variant:1}),
       heldItem: 'eelektrossite',
-    },]
-  },
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_CANARI', 'PKGR_CANARI_GOLD'),
+    }
+  },/*
   Gwynn: {
     allPokemon: [{
       species: Pokemon(P.Banette, {variant:2}),
@@ -14515,6 +14540,26 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Vinnie',
         `A citizen of Lumiose City in Kalos.`)
   },
+  PKGR_TARRAGON: {
+    key: 'tarragon', name: 'Tarragon', subtitle: 'Racine Construction',
+    body: 'A supervisor of urban development.',
+    color: 'silver', image: '/images/sprites/trading/tarragon-silver.png',
+    pic: '/images/sprites/quests/face-tarragon.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Tarragon',
+        `Supervisor for Racine Construction.`)
+  },
+  PKGR_CANARI: {
+    key: 'canari', name: 'Canari', subtitle: 'Canari',
+    body: 'The one and only.',
+    color: 'silver', image: '/images/sprites/trading/canari-silver.png',
+    pic: '/images/sprites/quests/face-canari.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Canari',
+        `A famous streamer living in Lumiose City.`)
+  },
   /*
   */
 }
@@ -15129,6 +15174,8 @@ TradingCardRegistry['PKGR_YVON_GOLD'] = buildGoldCard('PKGR_YVON')
 TradingCardRegistry['PKGR_XAVI_GOLD'] = buildGoldCard('PKGR_XAVI')
 TradingCardRegistry['PKGR_RINTARO_GOLD'] = buildGoldCard('PKGR_RINTARO')
 TradingCardRegistry['PKGR_VINNIE_GOLD'] = buildGoldCard('PKGR_VINNIE')
+TradingCardRegistry['PKGR_TARRAGON_GOLD'] = buildGoldCard('PKGR_TARRAGON')
+TradingCardRegistry['PKGR_CANARI_GOLD'] = buildGoldCard('PKGR_CANARI')
 
 
 

@@ -611,6 +611,7 @@ export const unovaBuilder = {
       ['Stored Power', 'Charge Beam', 'Nasty Plot'],
       ['Signal Beam', 'Barrier'],
       ['Dazzling Gleam', 'Moonlight'],
+      ['Nightmare', 'Heal Block'],
     ],
   }),
   'potw-518': ensurePkmnBuilder({
@@ -635,6 +636,7 @@ export const unovaBuilder = {
       ['Stored Power', 'Charge Beam', 'Nasty Plot'],
       ['Signal Beam', 'Barrier'],
       ['Dazzling Gleam', 'Moonlight'],
+      ['Nightmare', 'Heal Block'],
     ],
   }),
   'potw-519': ensurePkmnBuilder({

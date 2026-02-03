@@ -2436,6 +2436,7 @@ export const galarBuilder = {
       ['Fire Fang', 'Thunder Wave'],
       ['Outrage', 'Sunny Day'],
       ['Discharge', 'Breaking Swipe', 'Brutal Swing', 'Rest'],
+      ['Low Kick', 'Taunt'],
     ],
   }),
   'potw-881': ensurePkmnBuilder({
