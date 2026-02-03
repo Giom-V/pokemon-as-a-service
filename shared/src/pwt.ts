@@ -9241,7 +9241,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Sirfetchd, {variant:5}),
     },],
     prizes: {
-      item: ['tm-Power-Up Punch'],
+      item: ['tm-Power-Up Punch', 'megashard'],
       pokegearId: gold10P('PKGR_KORRINA', 'PKGR_KORRINA_GOLD'),
     }
   },
@@ -9534,7 +9534,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Garbodor, {variant:5}),
     },],
     prizes: {
-      item: [],
+      item: ['zygardecell'],
       pokegearId: gold10P('PKGR_LYSANDRE', 'PKGR_LYSANDRE_GOLD'),
     }
   },
@@ -9586,7 +9586,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Weavile, {variant:4}),
     },],
     prizes: {
-      item: [],
+      item: ['megashard'],
       pokegearId: gold10P('PKGR_MABLE', 'PKGR_MABLE_GOLD'),
     }
   },
@@ -9640,7 +9640,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'malamarite',
     },],
     prizes: {
-      item: [],
+      item: ['megashard'],
       pokegearId: gold10P('PKGR_EMMA', 'PKGR_EMMA_GOLD'),
     }
   },
@@ -11807,6 +11807,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Vivillon, {variant:1,form:'meadow'}),
     },],
     prizes: {
+      item: ['megashard'],
       pokegearId: gold10P('PKGR_YVON', 'PKGR_YVON_GOLD'),
     }
   },
@@ -11823,6 +11824,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Furfrou, {variant:2}),
     },],
     prizes: {
+      item: ['megashard'],
       pokegearId: gold10P('PKGR_XAVI', 'PKGR_XAVI_GOLD'),
     }
   },
@@ -11839,6 +11841,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Espeon, {variant:3}),
     },],
     prizes: {
+      item: ['megashard'],
       pokegearId: gold10P('PKGR_RINTARO', 'PKGR_RINTARO_GOLD'),
     }
   },
@@ -11856,6 +11859,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'drampaite',
     },],
     prizes: {
+      item: ['megashard'],
       pokegearId: gold10P('PKGR_VINNIE', 'PKGR_VINNIE_GOLD'),
     }
   },
@@ -11873,6 +11877,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'excadrillite',
     },],
     prizes: {
+      item: ['megashard'],
       pokegearId: gold10P('PKGR_TARRAGON', 'PKGR_TARRAGON_GOLD'),
     }
   },
@@ -11892,6 +11897,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'eelektrossite',
     },],
     prizes: {
+      item: ['megashard'],
       pokegearId: gold10P('PKGR_CANARI', 'PKGR_CANARI_GOLD'),
     }
   },/*
@@ -15227,6 +15233,14 @@ export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   cheren: Pokemon(P.Lillipup, {variant: 1}, [], [], ['t']),
   roxie: Pokemon(P.Koffing, {variant: 1}, [], [], ['u']),
   marlon: Pokemon(P.Tympole, {variant: 1}, [], [], ['v']),
+  viola: Pokemon(P.Surskit, {variant: 1}, [], [], ['+']),
+  grant: Pokemon(P.Amaura, {variant: 1}, [], [], ['-']),
+  korrina: Pokemon(P.Riolu, {variant: 1}, [], [], ['@']),
+  ramos: Pokemon(P.Skiddo, {variant: 1}, [], [], ['#']),
+  clemont: Pokemon(P.Magnemite, {variant: 1}, [], [], ['$']),
+  valerie: Pokemon(P.Spritzee, {variant: 1}, [], [], ['%']),
+  olympia: Pokemon(P.Espurr, {variant: 1}, [], [], ['^']),
+  wulfric: Pokemon(P.Snover, {variant: 1}, [], [], ['&']),
   // katy: Pokemon(P.Combee, {variant: 1,gender:'female'}, [], [], ['v']),
   // brassius: Pokemon(P.Sunkern, {variant: 1}, [], [], ['v']),
   // iono: Pokemon(P.Magnemite, {variant: 1}, [], [], ['v']),
