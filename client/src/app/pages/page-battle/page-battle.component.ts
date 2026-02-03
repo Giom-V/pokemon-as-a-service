@@ -67,6 +67,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('tiereligible') tierEligible?: ElementRef
   readonly tiers = BATTLE_TIERS
   readonly tierKeys: Tier[] = Object.keys(BATTLE_TIERS) as Tier[]
+  readonly tierLabels = Object.values(BATTLE_TIERS).map(x => x.label) as string[]
   readonly tierLength = this.tierKeys.length
 
   leaderboardData?: Leaderboard
@@ -178,7 +179,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
     // Make ratio user-friendly
     this.leaderboardCurr.topRatio = this.leaderboardCurr.topRatio
       .map(x => ({...x, roundPct: Math.floor(x.percent * 10000) / 100}))
-    this.leaderboardCurr.label = tier
+    this.leaderboardCurr.label = BATTLE_TIERS[tier].label
   }
 
   pokemonId(badge: BadgeId) {

@@ -27,11 +27,11 @@
   </p>
 
   <mat-radio-group [(ngModel)]="selectedTier">
-    <mat-radio-button *ngFor="let tier of tierKeys"
+    <mat-radio-button *ngFor="let tier of tierKeys; index as i"
       (click)="populateLeaderboard(tier)"
       [value]="tier">
       <mat-icon color="primary" class="icon" svgIcon="{{tiers[tier].icon}}"></mat-icon>
-      {{tier}}
+      {{tierLabels[i]}}
     </mat-radio-button>
   </mat-radio-group>
   <br><br>

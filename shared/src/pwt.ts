@@ -9115,7 +9115,8 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Wyrdeer, {variant:3,form:'alpha'}),
     },{
-      species: Pokemon(P.Basculegion, {variant:3,gender:'male',form:'alpha'}),
+      // species: Pokemon(P.Basculegion, {variant:3,gender:'male',form:'alpha'}),
+      species: Pokemon(P.Basculegion, {variant:3,gender:'male'}),
     },],
     prizes: {
       item: [],
