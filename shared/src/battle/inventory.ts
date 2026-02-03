@@ -578,6 +578,18 @@ export const Inventory: Inventory = {
       return log
     },
   },
+  canaribread: {
+    onAfterTargetMove: ({caster}) => {
+      if (caster.currentHp <= 0) return new Log()
+      if (caster.heldItemConsumed) return new Log()
+      if (caster.currentHp / caster.totalHp > 0.5) return new Log()
+      const log = logHeal(caster, 10)
+      log.add(`${caster.species} ate an Oran Berry. It recovered some health.`)
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return log
+    },
+  },
   aspear: {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()

@@ -6,39 +6,46 @@ import * as P from '../gen/type-pokemon'
 
 /**
  * ```@markdown
-potw-001 Bulbasaur (3)
-potw-868 Milcery (3)
-potw-004 Charmander (3)
-potw-066 Machop (2)
-potw-133 Eevee (2)
-potw-016 Pidgey (1)
-potw-025-kantonian Pikachu (1)
-potw-050 Diglett (1)
----
-potw-035 Clefairy (1)
-potw-885 Dreepy (1)
-potw-058 Growlithe (1)
-potw-032 Nidoran♂ (1)
-potw-236 Tyrogue (1)
-potw-869 Alcremie (1)
-potw-877 Morpeko (1)
-potw-007 Squirtle (1)
-potw-765 Oranguru (1)
-potw-363 Spheal (1)
-potw-025 Pikachu (1)
+potw-025 Pikachu (6)
+potw-025-libre Pikachu (2)
+potw-010 Caterpie (2)
+potw-412 Burmy (1)
+potw-129-violet_raindrop Magikarp (1)
+potw-304 Aron (1)
 potw-347 Anorith (1)
-28 votes in total
+potw-942 Maschiff (1)
+---
+potw-025-rock_star Pikachu (1)
+potw-129-orange_and_white_calico Magikarp (1)
+potw-037-alolan Vulpix (1)
+potw-129-pink_orca Magikarp (1)
+potw-627 Rufflet (1)
+potw-345 Lileep (1)
+potw-129-skelly Magikarp (1)
+potw-869 Alcremie (1)
+potw-172-spiky Pichu (1)
+potw-441 Chatot (1)
+potw-885 Dreepy (1)
+potw-025-hoennian Pikachu (1)
+potw-029 Nidoran♀ (1)
+potw-001 Bulbasaur (1)
+potw-007 Squirtle (1)
+potw-443 Gible (1)
+potw-447 Riolu (1)
+potw-204 Pineco (1)
+potw-320 Wailmer (1)
+potw-664 Scatterbug (1)
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Diglett,
-  'Asia': Potw(P.Pikachu,{form:'kantonian'}),
-  'Australia / New Zealand': P.Pidgey,
-  'Mediterranean': P.Eevee,
-  'North America': P.Machop,
-  "North Europe": P.Milcery,
-  "Pacific Islands": P.Bulbasaur,
-  "South America": P.Charmander,
+  'Africa / Middle East': P.Maschiff,
+  'Asia': Potw(P.Pikachu,{form:'libre'}),
+  'Australia / New Zealand': P.Anorith,
+  'Mediterranean': P.Burmy,
+  'North America': P.Caterpie,
+  "North Europe": P.Aron,
+  "Pacific Islands": Potw(P.Magikarp,{form:'violet_raindrop'}),
+  "South America": Potw(P.Vulpix,{form:'alolan'}),
 }
 
 /**
@@ -54,14 +61,14 @@ export const Swarms: Record<RegionType, BadgeId> = {
  * minutes before and after half-past a particular hour.
  */
 export const MassiveOutbreaks: Record<WeatherType, BadgeId> = {
-  Cloudy: P.Clefairy,
-  'Diamond Dust': P.Spheal,
-  Snow: P.Spheal,
-  Fog: P.Dreepy,
-  'Heat Wave': P.Growlithe,
-  Rain: P.Squirtle,
-  Sandstorm: P.Anorith,
-  Thunderstorm: P.Morpeko,
-  Windy: P.Starly,
+  Cloudy: P.Milcery,
+  'Diamond Dust': P.Rufflet,
+  Snow: P.Rufflet,
+  Fog: P.Pineco,
+  'Heat Wave': P.Scatterbug,
+  Rain: P.Wailmer,
+  Sandstorm: P.Gible,
+  Thunderstorm: P.Lileep,
+  Windy: P.Chatot,
   Sunny: P.Ditto // No-op
 }

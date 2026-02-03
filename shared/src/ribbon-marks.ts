@@ -440,6 +440,14 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
   '%': trainerMark('Valerie'),
   '^': trainerMark('Olympia'),
   '`': trainerMark('Wulfric'),
+  ':': trainerMark('Ilima'),
+  ';': trainerMark('Mallow'),
+  '>': trainerMark('Lana'),
+  '<': trainerMark('Kiawe'),
+  '_': trainerMark('Sophocles'),
+  '{': trainerMark('Acerola'),
+  '}': trainerMark('Mina'),
+  // See https://www.ascii-code.com/
   //#endregion
 
 }

@@ -866,7 +866,7 @@ const PrimeCup: BattleTier = {
 
 const PwtCup: BattleTier = {
   label: '',
-  icon: 'battle-prime',
+  icon: 'menu-pwt',
   rules: {
     fieldSize: 1,
     partySize: 3,

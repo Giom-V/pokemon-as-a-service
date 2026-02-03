@@ -30,6 +30,8 @@ export class ButtonCurrencyComponent implements OnInit {
     armorite: undefined,
     dynite: undefined,
     galaricatwig: undefined,
+    megashard: undefined,
+    colorfulscrew: undefined,
   }
   currencyData: any[] = []
 

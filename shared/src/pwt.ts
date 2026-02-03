@@ -3,6 +3,7 @@ import * as P from './gen/type-pokemon-ids'
 import * as Pk from './gen/type-pokemon'
 import { BadgeId, PokemonId } from './pokemon/types'
 import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_XY, CATCH_CHARM_SM, CATCH_CHARM_SWSH, CATCH_CHARM_SV } from './quests'
+import { Potw } from './badge2'
 import { Pokemon } from './badge3'
 
 export type PwtTrainer =
@@ -3527,11 +3528,11 @@ export const PwtBattles: TPwtBattle = {
         Pk.Oddish,
         Pk.Bellsprout,
         Pk.Exeggcute,
-        //Pk.Chikorita
-        //Pk.Treecko
+        Pk.Chikorita,
+        Pk.Treecko,
         Pk.Seedot,
-        //Pk.Cacnea
-        //Pk.Lileep
+        Pk.Cacnea,
+        Pk.Lileep,
         //Pk.Turtwig
         //Pk.Snover
         //Pk.Tangela
@@ -3608,9 +3609,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Cyndaquil,
         Pk.Torchic,
         Pk.Chimchar,
-        //Pk.Tepig
-        //Pk.Darumaka
-        //Pk.Litwick
+        Pk.Tepig,
+        Pk.Darumaka,
+        Pk.Litwick,
       ]
     }
   },
@@ -3732,9 +3733,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Psyduck,
         Pk.Tentacool,
         Pk.Slowpoke,
-        //Pk.Horsea
-        //Pk.Magikarp,
-        //Pk.Omanyte
+        Pk.Horsea,
+        Pk.Magikarp,
+        Pk.Omanyte,
         //Pk.totodile
         //Pk.Wooper
         //Pk.Mudkip
@@ -3823,7 +3824,7 @@ export const PwtBattles: TPwtBattle = {
         Pk.Croagunk,
         Pk.Timburr,
         Pk.Sawk,
-        //Pk.Throh
+        Pk.Throh,
       ]
     }
   },
@@ -3950,9 +3951,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Salamence,
         Pk.Dragonite,
         Pk.Pidgey,
-        //Pk.Zubat
-        //Pk.Aerodactyl
-        //Pk.Hoppip
+        Pk.Zubat,
+        Pk.Aerodactyl,
+        Pk.Hoppip,
         //Pk.Taillow
         //Pk.Starly
         //Pk.Drifloon
@@ -4005,7 +4006,7 @@ export const PwtBattles: TPwtBattle = {
         Pk.Magneton,
         Pk.Electabuzz,
         Pk.Manectric,
-        //Pk.A-Geodude
+        Potw(Pk.Geodude,{form:'alolan'}),
         Pk.Magnemite,
         Pk.Voltorb,
         Pk.Electrike,
@@ -4126,9 +4127,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Hippopotas,
         Pk.Gible,
         Pk.Trapinch,
-        //Pk.Phanpy
-        //Pk.Gligar
-        //Pk.Wooper
+        Pk.Phanpy,
+        Pk.Gligar,
+        Pk.Wooper,
         //Pk.Rhyhorn
         //Pk.Cubone
         //Pk.Onix
@@ -4182,7 +4183,7 @@ export const PwtBattles: TPwtBattle = {
       shadowPokemon: [
         Pk.Misdreavus,
         Pk.Gastly,
-        //Pk.Marowak-A
+        Potw(Pk.Marowak,{form:'alolan'}),
         Pk.Sableye,
         Pk.Shuppet,
         Pk.Banette,
@@ -4339,9 +4340,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Tauros,
         Pk.Stantler,
         //Pk.zigzagoon-g
-        //Pk.Taillow
-        //Pk.Slakoth
-        //Pk.Whismur
+        Pk.Taillow,
+        Pk.Slakoth,
+        Pk.Whismur,
         //Pk.Bidoof
         //Pk.Pikipek
       ]
@@ -4431,9 +4432,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Weedle,
         Pk.Anorith,
         Pk.Skorupi,
-        //Pk.Dwebble
-        //Pk.Karrablast
-        //Pk.Joltik
+        Pk.Dwebble,
+        Pk.Karrablast,
+        Pk.Joltik,
         //Pk.Shelmet
         //Pk.Grubbin
       ]
@@ -4537,21 +4538,19 @@ export const PwtBattles: TPwtBattle = {
         Pk.Bulbasaur,
         Pk.Weedle,
         Pk.Zubat,
-        /*
-        Nidoran_F
-        Nidoran_M
-        Oddish
-        Tentacool
-        Gastly
-        Koffing
-        Sneasel-H
-        Stunky
-        Skorupi
-        Croagunk
-        Venipede
-        Trubblish
-        Foongus
-        */
+        // Nidoran_F
+        // Nidoran_M
+        Pk.Oddish,
+        Pk.Tentacool,
+        Pk.Gastly,
+        // Koffing
+        // Sneasel-H
+        // Stunky
+        // Skorupi
+        // Croagunk
+        // Venipede
+        // Trubblish
+        // Foongus
       ]
     }
   },
@@ -4630,11 +4629,11 @@ export const PwtBattles: TPwtBattle = {
         Pk.Exeggcute,
         Pk.Girafarig,
         Pk.Spoink,
+        Pk.Slowpoke,
+        Pk.Gothita,
+        Pk.Solosis,
         /*
         Metagross
-        Slowpoke,
-        Gothia,
-        Solosis
         Inkay
         */
       ]
@@ -4726,13 +4725,13 @@ export const PwtBattles: TPwtBattle = {
         Pk.Onix,
         Pk.Rhyhorn,
         Pk.Aron,
+        Potw(Pk.Geodude,{form:'alolan'}),
+        Pk.Lileep,
+        Pk.Anorith,
         /*
         Tyranitar
-        Geodude-A
         Omanyte
         Aerodactyl
-        Lileep
-        Anorith
         Cranidos
         Shieldon
         Roggenrolla
@@ -4800,10 +4799,8 @@ export const PwtBattles: TPwtBattle = {
         Pk.Seel,
         Pk.Shellder,
         Pk.Snover,
-        /*
-        Vulpix-A
-        Amaura
-        */
+        Potw(Pk.Vulpix,{form:'alolan'}),
+        Pk.Amaura,
       ]
     }
   },
@@ -4882,11 +4879,11 @@ export const PwtBattles: TPwtBattle = {
         Pk.Purrloin,
         Pk.Inkay,
         Pk.Deino,
+        Potw(Pk.Rattata,{form:'alolan'}),
+        Potw(Pk.Grimer,{form:'alolan'}),
+        Potw(Pk.Zigzagoon,{form:'galarian'}),
         /*
         Tyranitar
-        Ratata-A
-        Grimer-A
-        Zigzagogon-G
         */
       ]
     }
@@ -4943,9 +4940,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Magneton,
         Pk.Aron,
         Pk.Ferroseed,
+        Pk.Shieldon,
         /*
         Metagross
-        Shieldon
         */
       ]
     }
@@ -5019,8 +5016,8 @@ export const PwtBattles: TPwtBattle = {
         Pk.Dragonite,
         Pk.Dratini,
         Pk.Bagon,
+        Pk.Gible,
         /*
-        Gible
         Tyrunt
         Deino,
         */
@@ -15235,12 +15232,19 @@ export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   marlon: Pokemon(P.Tympole, {variant: 1}, [], [], ['v']),
   viola: Pokemon(P.Surskit, {variant: 1}, [], [], ['+']),
   grant: Pokemon(P.Amaura, {variant: 1}, [], [], ['-']),
-  korrina: Pokemon(P.Riolu, {variant: 1}, [], [], ['@']),
-  ramos: Pokemon(P.Skiddo, {variant: 1}, [], [], ['#']),
-  clemont: Pokemon(P.Magnemite, {variant: 1}, [], [], ['$']),
+  korrina: Pokemon(P.Riolu, {variant: 1}, [], [], ['/']),
+  ramos: Pokemon(P.Skiddo, {variant: 1}, [], [], ['*']),
+  clemont: Pokemon(P.Magnemite, {variant: 1}, [], [], ['=']),
   valerie: Pokemon(P.Spritzee, {variant: 1}, [], [], ['%']),
   olympia: Pokemon(P.Espurr, {variant: 1}, [], [], ['^']),
-  wulfric: Pokemon(P.Snover, {variant: 1}, [], [], ['&']),
+  wulfric: Pokemon(P.Snover, {variant: 1}, [], [], ['`']),
+  ilima: Pokemon(P.Lillipup, {variant: 1}, [], [], [':']),
+  mallow: Pokemon(P.Bounsweet, {variant: 1}, [], [], [';']),
+  lana: Pokemon(P.Popplio, {variant: 1}, [], [], ['>']),
+  kiawe: Pokemon(P.Litten, {variant: 1}, [], [], ['<']),
+  sophocles: Pokemon(P.Geodude, {variant: 1,form:'alolan'}, [], [], ['_']),
+  acerola: Pokemon(P.Sandygast, {variant: 1}, [], [], ['{']),
+  mina: Pokemon(P.Morelull, {variant: 1}, [], [], ['}']),
   // katy: Pokemon(P.Combee, {variant: 1,gender:'female'}, [], [], ['v']),
   // brassius: Pokemon(P.Sunkern, {variant: 1}, [], [], ['v']),
   // iono: Pokemon(P.Magnemite, {variant: 1}, [], [], ['v']),

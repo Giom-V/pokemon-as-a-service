@@ -12,25 +12,23 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Tangela
+  P.Amaura,
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
- * Tangela¹, Tangela², Tangela³, Tangela⁴, Tangela⁵  (Send: Tangela⁵, Tangela⁴, Tangrowth⁵, Tangela², Tangrowth³, Tangela³, Tangela¹, Tangrowth², Tangrowth⁴, Tangrowth¹) (1)
+ * Amaura¹, Amaura², Amaura³, Amaura⁴  (Send: Amaura¹, Aurorus⁴, Amaura⁴, Aurorus¹, Amaura², Aurorus², Amaura³, Aurorus³) (1)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Tangela,{var:1}),
-  Potw(P.Tangela,{var:2}),
-  Potw(P.Tangela,{var:3}),
-  Potw(P.Tangela,{var:4}),
-  Potw(P.Tangela,{var:5}),
-  Potw(P.Tangrowth,{var:1}),
-  Potw(P.Tangrowth,{var:2}),
-  Potw(P.Tangrowth,{var:3}),
-  Potw(P.Tangrowth,{var:4}),
-  Potw(P.Tangrowth,{var:5}),
+  Potw(P.Amaura,{var:1}),
+  Potw(P.Amaura,{var:2}),
+  Potw(P.Amaura,{var:3}),
+  Potw(P.Amaura,{var:4}),
+  Potw(P.Aurorus,{var:1}),
+  Potw(P.Aurorus,{var:2}),
+  Potw(P.Aurorus,{var:3}),
+  Potw(P.Aurorus,{var:4}),
 ]
 
 export const history: BadgeId[] = [
@@ -633,4 +631,14 @@ export const history: BadgeId[] = [
   Potw(P.Dugtrio,{var:5}),
   Potw(P.Quagsire,{var:2}),
   Potw(P.Quagsire,{var:4}),
+  Potw(P.Tangela,{var:1}),
+  Potw(P.Tangela,{var:2}),
+  Potw(P.Tangela,{var:3}),
+  Potw(P.Tangela,{var:4}),
+  Potw(P.Tangela,{var:5}),
+  Potw(P.Tangrowth,{var:1}),
+  Potw(P.Tangrowth,{var:2}),
+  Potw(P.Tangrowth,{var:3}),
+  Potw(P.Tangrowth,{var:4}),
+  Potw(P.Tangrowth,{var:5}),
 ]

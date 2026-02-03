@@ -242,6 +242,7 @@ export type BattleItemId =
   'mochiswift' |
   'mochihealth' |
   'mochifreshstart' |
+  'canaribread' |
   'redorb' |
   'blueorb' |
   'teraorb' |
