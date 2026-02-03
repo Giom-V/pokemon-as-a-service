@@ -654,6 +654,17 @@ const ITEMS_TREASURE = {
     description: 'A large shoot from a bamboo plant. It is valuable amongst gourmands.',
     sell: 12,
   }),
+  megashard: Treasure({
+    label: 'Mega Shard',
+    description: 'A sparkling shard that is made from Diancie crystals.',
+    sell: 4,
+  }),
+  colorfulscrew: Treasure({
+    label: 'Colorful Screw',
+    description: 'A bright screw that is left behind by Racine Construction crews. Hopefully they don\'t need it!',
+    sell: 2,
+  }),
+  // Legendary Slates and Treats
   slategb: Slate({
     label: 'Kantonian Slate',
     description: 'An old slate sealed with three colors'
@@ -2488,6 +2499,11 @@ const ITEMS_BATTLE = {
     description: 'A Pokémon will consume this mochi on the start of its second turn. Its stat changes will be reset.',
     buy: 0, sell: 2, battle: true,
   },
+  canaribread: {
+    label: 'Canari Bread', category: 'battle',
+    description: 'A loaf of bread that will heal a Pokémon in a pinch.',
+    buy: 0, sell: 1, battle: true, 
+  }
 }
 
 /**
@@ -4029,6 +4045,23 @@ function SleepSalad(label: string, item: Partial<Bait>): Bait {
   }
 }
 
+function HyperspaceBerry(label: string): Item {
+  return {
+    label: `Hyperspace ${label} Berry`, category: 'cooking',
+    description: `A rare ${label}-ish berry that has been found in Hyperspace. It is unclear if it can be grown or just shows up. It can be put in donuts.`,
+    buy: 0, sell: 1,
+  }
+}
+
+function HyperspaceDonut(label: string, item: Partial<Bait>): Bait {
+  return {
+    label, category: 'bait',
+    description: 'A donut made with rare Hyperspace berries. Wild Pokémon may enjoy eating it.',
+    buy: 0, sell: 6, consumption: 3,
+    ...item,
+  }
+}
+
 const ITEMS_INGREDIENTS = {
   // POFFINS
   poffinspicy: Poffin('Spicy Poffin',
@@ -4242,25 +4275,75 @@ const ITEMS_INGREDIENTS = {
   sleepsheatwave: SleepSalad('Heat Wave Tofu', {}),
   // Legends DLC
   // https://www.serebii.net/legendsz-a/newitems.shtml
-  /*
-  breadcanari
-  butterlumosian
-  butternice
-  buttergreat
-  butteramazing
-  buttersupreme
-  butterhyper
-  salthoennian
-  epicenoire
-  arbolivaoil
-  poppingcandy
-  // Legends ZA Donuts
-  donutkyogre
-  donutgroudon
-  donutrayquaza
-  donutzeraora
-  // ??
-  */
+  butterlumiose: {
+    label: 'Lumiosian Butter', category: 'cooking',
+    description: 'A high-quality butter that is rich in flavor.',
+    buy: 0, sell: 2,
+  },
+  butternice: {
+    label: 'Nice Butter', category: 'cooking',
+    description: 'A high-quality butter that is rich in flavor.',
+    buy: 0, sell: 3,
+  },
+  butteramazing: {
+    label: 'Amazing Butter', category: 'cooking',
+    description: 'A high-quality butter that is rich in flavor.',
+    buy: 0, sell: 4,
+  },
+  buttersupreme: {
+    label: 'Supreme Butter', category: 'cooking',
+    description: 'A high-quality butter that is rich in flavor.',
+    buy: 0, sell: 5,
+  },
+  butterhyperspace: {
+    label: 'Hyperspace Butter', category: 'cooking',
+    description: 'A high-quality butter that is rich in flavor.',
+    buy: 0, sell: 6,
+  },
+  hoennsalt: {
+    label: 'Hoennian Salt', category: 'cooking',
+    description: 'A fine salt imported all the way from Hoenn.',
+    buy: 0, sell: 3,
+  },
+  epicenoire: {
+    label: 'Épice Noire', category: 'cooking',
+    description: 'A rare and exotic spice that adds a deep, complex flavor to any dish.',
+    buy: 0, sell: 3,
+  },
+  arbolivaoil: {
+    label: 'Arboliva Oil', category: 'cooking',
+    description: 'A premium olive oil harvested from Arbolivas in Paldea.',
+    buy: 0, sell: 3,
+  },
+  poppingcandy: {
+    label: 'Popping Candy', category: 'cooking',
+    description: 'A fun and fizzy candy that adds a playful crunch to desserts.',
+    buy: 0, sell: 3,
+  },
+  hyperspacepecha: HyperspaceBerry('Pecha'),
+  hyperspacecheri: HyperspaceBerry('Cheri'),
+  hyperspacelum: HyperspaceBerry('Lum'),
+  hyperspacechesto: HyperspaceBerry('Chesto'),
+  hyperspaceaspear: HyperspaceBerry('Aspear'),
+  hyperspacesitrus: HyperspaceBerry('Sitrus'),
+  hyperspacecolbur: HyperspaceBerry('Colbur'),
+  hyperspaceshuca: HyperspaceBerry('Shuca'),
+  hyperspacepassho: HyperspaceBerry('Passho'),
+  hyperspacecoba: HyperspaceBerry('Coba'),
+  hyperspacewacan: HyperspaceBerry('Wacan'),
+  // Other hyperspace berries are not useful so will not be included
+  // Hyperspace Donuts
+  donutmeringue: HyperspaceDonut('Meringue Donut', {}), // Magenta
+  donutcurry: HyperspaceDonut('Curry Donut', {}), // Red
+  donutcream: HyperspaceDonut('Cream Donut', {}), // Green
+  donutchocolate: HyperspaceDonut('Chocolate Donut', {}), // Blue
+  donutjam: HyperspaceDonut('Jam Donut', {}), // Yellow
+  donutrainbow: HyperspaceDonut('Rainbow Donut', {sell: 9, consumption: 4}), // Rainbow
+  donutbaddreamcruller: HyperspaceDonut('Bad Dream Cruller', {sell: 9}), // Darkrai
+  donutomega: HyperspaceDonut('Omega Old-Fashioned Donut', {sell: 9}), // Groudon
+  donutalpha: HyperspaceDonut('Alpha Old-Fashioned Donut', {sell: 9}), // Kyogre
+  donutdelta: HyperspaceDonut('Delta Old-Fashioned Donut', {sell: 9}), // Rayquaza
+  donutplasmaglazed: HyperspaceDonut('Plasma-Glazed Donut', {sell: 9}), // Zeraora
 }
 
 function genMegaStone(badge: BadgeId, label?: string): MegaStone {
@@ -4532,7 +4615,7 @@ export const BAZAAR_SOLDOUT = 2
 export const currencies = asLiterals(['pokeball', 'heartscale', 'redshard', 'greenshard',
   'blueshard', 'yellowshard', 'shoalsalt', 'shoalshell', 'reliccopper',
   'relicsilver', 'relicgold', 'soot', 'mysteriousshards', 'mysteriousshardl',
-  'armorite', 'dynite', 'galaricatwig'])
+  'armorite', 'dynite', 'galaricatwig', 'megashard', 'colorfulscrew'])
 
 export type Currency = keyof {[K in (typeof currencies)[number]]: string}
 
@@ -5921,6 +6004,21 @@ export const BAZAAR = {
       rate: 3,
     }, {
       name: 'sweetapple',
+      rate: 3,
+    }]
+  }),
+  rancine: assert<Bazaar>({
+    name: 'Rancine Construction', icon: '',
+        isOpen: (_, __, r) => {
+      if (!r.items.dragoniteite || r.items.dragoniteite <= 0) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'colorfulscrew',
+    items: [{
+      // FIXME
+      name: 'canaribread',
       rate: 3,
     }]
   }),

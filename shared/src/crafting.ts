@@ -218,6 +218,47 @@ function craftSleepSalad(input: Partial<Record<ItemId, number>>, output: ItemId)
   }
 }
 
+function craftHyperspaceDonut(input: Partial<Record<ItemId, number>>, output: ItemId): Recipe {
+  return {
+    category: 'bait',
+    input,
+    output,
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotw(P.Hoopa),
+        msg: 'Catch a Pokémon that likes to eat donuts.'
+      }, {
+        completed: (r) => r.itemsCrafted > 60,
+        msg: 'Try crafting some other items first.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SV),
+        msg: 'Paldea has classes to help you craft some donuts.'
+      }]
+    }
+  }
+}
+
+function craftHyperspaceDonutLegendary(input: Partial<Record<ItemId, number>>, output: ItemId): Recipe {
+  return {
+    category: 'bait',
+    input,
+    output,
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotw(P.Hoopa),
+        msg: 'Catch a Pokémon that likes to eat donuts.'
+      }, {
+        completed: (r) => r.itemsCrafted > 60,
+        msg: 'Try crafting some other items first.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SV),
+        msg: 'Paldea has classes to help you craft some donuts.'
+      }]
+    }
+  }
+}
+
+
 export const Recipes = {
   pokeball: assert<Recipe>({
     category: 'crafting',
@@ -955,6 +996,38 @@ export const Recipes = {
   sleepsapplecheese: craftSleepSalad({fancyapple: 5, sleepimilk: 2, sleepipureoil: 1}, 'sleepsapplecheese'),
   sleepsninja: craftSleepSalad({largeleek: 4, sleepisoybeans: 4, sleepimushroom: 2, sleepiginger: 2}, 'sleepsninja'),
   sleepsheatwave: craftSleepSalad({sleepisoybeans: 5, sleepifieryherb: 3}, 'sleepsheatwave'),
+  // Lumiose Donuts: https://bulbapedia.bulbagarden.net/wiki/Donut
+  // To make things simpler, we will only have the top donuts and static recipes
+  // Regular donuts will use Lumiose Butter
+  donutmeringue: craftHyperspaceDonut({'butterlumiose': 1, 'pecha': 2, 'hyperspacepecha': 1}, 'donutmeringue'),
+  donutcurry: craftHyperspaceDonut({'butterlumiose': 1, 'cheri': 2, 'hyperspacecheri': 1}, 'donutcurry'),
+  donutcream: craftHyperspaceDonut({'butterlumiose': 1, 'lum': 2, 'hyperspacelum': 1}, 'donutcream'),
+  donutchocolate: craftHyperspaceDonut({'butterlumiose': 1, 'chesto': 2, 'hyperspacechesto': 1}, 'donutchocolate'),
+  donutjam: craftHyperspaceDonut({'butterlumiose': 1, 'aspear': 2, 'hyperspaceaspear': 1}, 'donutjam'),
+  // Rainbow donuts will use Nice Butter
+  donutrainbow: craftHyperspaceDonut({'butternice': 1,
+    'pecha': 1, 'cheri': 1, 'lum': 1,
+    'chesto': 1, 'aspear': 1, 'hyperspacesitrus': 1,
+  }, 'donutrainbow'),
+  // Darkrai donut will use Amazing Butter (and Epice Noire)
+  donutbaddreamcruller: craftHyperspaceDonut({
+    'butteramazing': 1, 'epicenoire': 1, 'colbur': 1, 'hyperspacecolbur': 1,
+  }, 'donutbaddreamcruller'),
+  // RSE donuts will use Supreme Butter (and Hoenn Salt) (and Arboliva Oil)
+  donutomega: craftHyperspaceDonut({
+    'buttersupreme': 1, 'hoennsalt': 1, 'shuca': 1, 'hyperspaceshuca': 1,
+  }, 'donutomega'),
+  donutalpha: craftHyperspaceDonut({
+    'buttersupreme': 1, 'hoennsalt': 1, 'passho': 1, 'hyperspacepassho': 1,
+  }, 'donutalpha'),
+  donutdelta: craftHyperspaceDonut({
+    'buttersupreme': 1, 'arbolivaoil': 1, 'coba': 1, 'hyperspacecoba': 1,
+  }, 'donutdelta'),
+  // Zeraora donut will use Hyperspace Butter (and Popping Candy)
+  donutplasmaglazed: craftHyperspaceDonut({
+    'butterhyperspace': 1, 'poppingcandy': 1, 'wacan': 1, 'hyperspacewacan': 1,
+  }, 'donutplasmaglazed'),
+  // This means Great Butter will not be used at all.
 }
 
 export type RecipeId = keyof typeof Recipes

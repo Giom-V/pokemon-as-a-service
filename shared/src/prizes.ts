@@ -419,11 +419,13 @@ export const TERA_SHARDS: ItemId[] = [
 ]
 
 export const LUMIOSE_ITEMS: ItemId[] = [
-  'lumiosegalette',
+  'lumiosegalette', 'megashard', 'colorfulscrew',
 ]
 
 export const HYPERDIMENSION_ITEMS: ItemId[] = [
-
+  'hyperspacepecha', 'hyperspacecheri', 'hyperspacelum', 'hyperspacechesto',
+  'hyperspaceaspear', 'hyperspacesitrus', 'hyperspacecolbur', 'hyperspaceshuca',
+  'hyperspacepassho', 'hyperspacecoba', 'hyperspacewacan',
 ]
 
 /**
