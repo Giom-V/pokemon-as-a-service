@@ -1012,7 +1012,7 @@ export const Recipes = {
   // Darkrai donut will use Amazing Butter (and Epice Noire)
   donutbaddreamcruller: craftHyperspaceDonut({
     'butteramazing': 1, 'epicenoire': 1, 'colbur': 1, 'hyperspacecolbur': 1,
-  }, 'donutbaddreamcruller'),
+  }, 'donutbaddreamscruller'),
   // RSE donuts will use Supreme Butter (and Hoenn Salt) (and Arboliva Oil)
   donutomega: craftHyperspaceDonut({
     'buttersupreme': 1, 'hoennsalt': 1, 'shuca': 1, 'hyperspaceshuca': 1,

@@ -4339,7 +4339,7 @@ const ITEMS_INGREDIENTS = {
   donutchocolate: HyperspaceDonut('Chocolate Donut', {}), // Blue
   donutjam: HyperspaceDonut('Jam Donut', {}), // Yellow
   donutrainbow: HyperspaceDonut('Rainbow Donut', {sell: 9, consumption: 4}), // Rainbow
-  donutbaddreamcruller: HyperspaceDonut('Bad Dream Cruller', {sell: 9}), // Darkrai
+  donutbaddreamscruller: HyperspaceDonut('Bad Dream Cruller', {sell: 9}), // Darkrai
   donutomega: HyperspaceDonut('Omega Old-Fashioned Donut', {sell: 9}), // Groudon
   donutalpha: HyperspaceDonut('Alpha Old-Fashioned Donut', {sell: 9}), // Kyogre
   donutdelta: HyperspaceDonut('Delta Old-Fashioned Donut', {sell: 9}), // Rayquaza
