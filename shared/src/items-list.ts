@@ -153,7 +153,7 @@ export const categoryAttributes: Record<Category, CategoryAttributes> = {
     categoryRoute: '/multiplayer/battle'
   },
   tms: {
-    label: 'Technial Machines',
+    label: 'Technical Machines',
     icon: 'album',
     categoryDescription: 'Let your Pokémon learn a new move during battles to gain an advantage.',
     categoryRoute: '/multiplayer/battle',
