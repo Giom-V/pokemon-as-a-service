@@ -1,6 +1,6 @@
 import test from 'ava'
 import { Users } from '../db-types'
-import {addIf, deduplicate, ENCOUNTERS} from '../encounter'
+import {addIf, deduplicate, ENCOUNTERS, baitBallPkmnMap} from '../encounter'
 import { Globe, Location, timeOfDay } from '../../../shared/src/locations-list'
 import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
 import { BadgeId, PokemonForm, PokemonGender, PokemonId } from '../../../shared/src/pokemon/types'
@@ -591,4 +591,29 @@ test('Release Pokemon via BankOperation[]', t => {
     pokeball: 1,
     ultraball: 2,
   })
+})
+
+test('Bait encounters are not caught too low', t => {
+  const errorList: string[] = []
+  for (const entry of Object.entries(baitBallPkmnMap)) {
+    const [bait, pkmnBallList] = entry
+    for (const ballEntry of Object.entries(pkmnBallList)) {
+      const [ball, gateList] = ballEntry
+      for (const pkmnEntry of Object.entries(gateList)) {
+        const [gate, pkmnList] = pkmnEntry
+        for (const pkmn of pkmnList) {
+          const db = Pkmn.get(pkmn)!
+          if (ball === 'pokeball' && db.release === 'greatball') {
+            errorList.push(`Error: ${pkmn} (${db.species}) in ${bait} > ${ball} > ${gate} has release greatball`)
+          } else if (ball === 'pokeball' && db.release === 'ultraball') {
+            errorList.push(`Error: ${pkmn} (${db.species}) in ${bait} > ${ball} > ${gate} has release ultraball`)
+          } else if (ball === 'greatball' && db.release === 'ultraball') {
+            errorList.push(`Error: ${pkmn} (${db.species}) in ${bait} > ${ball} > ${gate} has release ultraball`)
+          }
+        }
+      }
+    }
+  }
+  t.log(errorList)
+  t.is(errorList.length, 0)
 })
