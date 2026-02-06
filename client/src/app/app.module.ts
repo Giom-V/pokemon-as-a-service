@@ -114,6 +114,7 @@ import { PageAuctionsComponent } from './pages/page-auctions/page-auctions.compo
 import { PagePwtComponent } from './pages/page-pwt/page-pwt.component';
 import { TradingCardComponent } from './ui/trading-card/trading-card.component';
 import { PagePurificationComponent } from './pages/page-purification/page-purification.component';
+import { ZenModeComponent } from './ui/zen-mode/zen-mode.component';
 
 @NgModule({
   declarations: [
@@ -203,6 +204,7 @@ import { PagePurificationComponent } from './pages/page-purification/page-purifi
     PagePwtComponent,
     TradingCardComponent,
     PagePurificationComponent,
+    ZenModeComponent,
   ],
   imports: [
     BrowserModule,

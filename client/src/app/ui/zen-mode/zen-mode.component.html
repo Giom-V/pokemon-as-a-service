@@ -1,0 +1,27 @@
+<dialog #zenmodal>
+<div class="zen-container">
+  <div class="main-content">
+    <div class="left-panel">
+      <img class="darmanitan" [src]="darmanitanImage" alt="Zen Mode Darmanitan">
+      <div class="events" *ngIf="events">
+        <h2>Current Events</h2>
+        <p>{{ events }}</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="location" *ngIf="location">{{ location.label }}</div>
+      <div class="time">{{ time }}</div>
+      <div class="forecast-row">
+        <div class="forecast">{{ forecast }}</div>
+        <mat-icon>{{forecastIcon}}</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <img class="macro-cosmos-logo" [src]="macroCosmosLogo" alt="Macro Cosmos Logo">
+    <div class="sponsored-by">Sponsored by {{ macroCosmosName }}</div>
+    <button (click)="closeFullscreen()">Exit Zen Mode</button>
+  </div>
+</div>
+</dialog>

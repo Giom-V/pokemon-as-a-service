@@ -104,6 +104,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   completedUnclaimedVoyages = 0
   omniSearch = ''
   omniRes: OmniRes[] = []
+  zenMode = false
 
   get questLabel() {
     const d = new Date()

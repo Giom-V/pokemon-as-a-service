@@ -189,6 +189,9 @@
       <button mat-icon-button aria-label="Logout" (click)="logout()">
         <mat-icon>logout</mat-icon>
       </button>
+      <button mat-icon-button aria-label="Zen Mode" (click)="zenMode = true">
+        <mat-icon>brightness_2</mat-icon>
+      </button>
     </mat-toolbar>
     <br>
   </div>
@@ -238,4 +241,5 @@
   </dialog>
 
   <pokegear-companion></pokegear-companion>
+  <app-zen-mode *ngIf="zenMode" (close)="zenMode = false"></app-zen-mode>
 </mat-drawer-container>
