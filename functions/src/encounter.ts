@@ -32,6 +32,12 @@ function setGender(id: BadgeId, gender: PokemonGender) {
   return badge.toString();
 }
 
+function setForm(id: BadgeId, form: PokemonForm) {
+  const badge = new TeamsBadge(id);
+  badge.form = form;
+  return badge.toString();
+}
+
 export function deduplicate(
   encounters: Encounter, pokemon: TPokemon, duplicates: boolean, isLure = false
 ) {
@@ -59,7 +65,10 @@ export function deduplicate(
     }
     // If the selection is <East> Shellos and I don't have it, make it available
     // If the selection is <null> Shellos this test case is skipped
-    if (db?.needForm && badge.form !== undefined && !badges.has(badge.toString())) {
+    if(badge.form !== undefined && !badges.has(badge.toString())) {
+      return true
+    }
+    if(badge.form === undefined && !db.syncableForms?.some((form) => badges.has(setForm(id, form)))) {
       return true
     }
     return false
