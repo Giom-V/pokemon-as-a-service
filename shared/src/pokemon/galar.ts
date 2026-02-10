@@ -384,6 +384,7 @@ export const galarBuilder = {
       ['Snarl', 'Round', 'Surf', 'Mud Sport'],
       ['Stomping Tantrum', 'Leer'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-264-galarian': ensurePkmnBuilder({
     species: 'Linoone', type1: 'Dark', type2: 'Normal',

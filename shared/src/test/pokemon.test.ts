@@ -332,17 +332,23 @@ test('Pokemon with novelMoves should not override themselves', t => {
 })
 
 test('Shadow Pokemon in PWT listings have shadow moves', t => {
+  const errors: string[] = []
   for (const [key,value] of Object.entries(PwtBattles)) {
     const {prizes} = value
     const {shadowPokemon} = prizes
     if (shadowPokemon !== undefined) {
       for (const pkmn of shadowPokemon) {
         const db = Pkmn.get(pkmn)!
-        t.true(db.shadowMoves !== undefined, `${pkmn} is missing shadow moves for ${key}`)
-        t.true(db.shadowMoves!.length > 0, `${pkmn} is missing shadow moves for ${key}`)
+        if (db.shadowMoves === undefined) {
+          errors.push(`${pkmn} is missing shadow moves for ${key}`)
+        } else if (db.shadowMoves.length === 0) {
+          errors.push(`${pkmn} has no shadow moves for ${key}`)
+        }
       }
     }
   }
+  t.log(errors)
+  t.is(errors.length, 0)
 })
 
 test('Every Pokemon should have a battle tier', t => {

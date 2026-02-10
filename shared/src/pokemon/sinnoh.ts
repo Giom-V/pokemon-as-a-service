@@ -664,6 +664,7 @@ export const sinnohBuilder = {
       ['Bulldoze', 'Wide Guard'],
       ['Hard Press', 'Trailblaze', 'Curse'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-411': ensurePkmnBuilder({
     species: 'Bastiodon',

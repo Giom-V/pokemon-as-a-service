@@ -1411,6 +1411,7 @@ export const kalosBuilder = {
       ['Blizzard', 'Rock Slide', 'Discharge', 'Mist'],
       ['Freeze-Dry', 'Dragon Tail', 'Aurora Veil'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-699': ensurePkmnBuilder({
     species: 'Aurorus', type1: 'Rock', type2: 'Ice', 

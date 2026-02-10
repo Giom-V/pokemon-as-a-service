@@ -25,6 +25,7 @@ export const alolaBuilder = {
       ['Zen Headbutt', 'Embargo'],
       ['Snarl', 'Sludge Wave', 'Work Up'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-020-alolan': ensurePkmnBuilder({
     species: 'Raticate', type1: 'Dark', type2: 'Normal',
@@ -186,6 +187,7 @@ export const alolaBuilder = {
       ['Weather Ball', 'Rain Dance'],
       ['Icy Wind', 'Snarl', 'Hail'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-038-alolan': ensurePkmnBuilder({
     species: 'Ninetales', type1: 'Ice', type2: 'Fairy',
@@ -347,6 +349,7 @@ export const alolaBuilder = {
       ['Discharge', 'Brutal Swing', 'Wide Guard'],
       ['High Horsepower', 'Harden'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-075-alolan': ensurePkmnBuilder({
     species: 'Graveler', type1: 'Rock', type2: 'Electric',
@@ -431,6 +434,7 @@ export const alolaBuilder = {
       ['Gunk Shot', 'Ice Punch', 'Mean Look'],
       ['Brutal Swing', 'Rock Tomb', 'Pain Split'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-089-alolan': ensurePkmnBuilder({
     species: 'Muk', type1: 'Poison', type2: 'Dark',
@@ -506,12 +510,13 @@ export const alolaBuilder = {
       'Confide', 'Laser Focus', 'Double Team', 
     ],
     novelMoves: [[],
-        ['Flare Blitz', 'Hex', 'Stomping Tantrum', 'Will-O-Wisp'],
-        ['Thunder Punch', 'Iron Defense'],
-        ['Throat Chop', 'Belly Drum'],
-        ['Rock Slide', 'Focus Energy'],
-        ['Bonemerang', 'Ally Switch'],
-      ],
+      ['Flare Blitz', 'Hex', 'Stomping Tantrum', 'Will-O-Wisp'],
+      ['Thunder Punch', 'Iron Defense'],
+      ['Throat Chop', 'Belly Drum'],
+      ['Rock Slide', 'Focus Energy'],
+      ['Bonemerang', 'Ally Switch'],
+    ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-105-totem': ensurePkmnBuilder({
     species: 'Marowak', type1: 'Fire', type2: 'Ghost',

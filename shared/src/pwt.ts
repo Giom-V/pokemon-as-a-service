@@ -97,8 +97,8 @@ export type PwtTrainer =
   // // 'Clover' | 'Coin' | 'Charm' (not enough pkmn)
   // Lumiose
   'Zach' | 'Yvon' | 'Xavi' | 'Rintaro' | 'Vinnie' |
-  'Tarragon' | 'Canari'
-  // //| 'Gwynn' | 'Ivor' | 'Philippe' | 'Corbeau' |
+  'Tarragon' | 'Canari' | 'Gwynn' | 'Ivor'
+  // | 'Philippe' | 'Corbeau' |
   // 'Lebanne' | 'Jacinthe' | 'Griselle' | 'Grisham' |
   // 'Taunie' | 'Lida' | 'Naveen'
 
@@ -1501,6 +1501,16 @@ export const PwtDialogs: TPwtDialog = {
     intro: "Let's do this quickly.",
     victory: "Time to go back to gaming.",
     defeat: "Maybe I'll have better luck playing games.",
+  },
+  Gwynn: {
+    intro: "I hope you're ready for a tough battle.",
+    victory: "You fought well, but not well enough.",
+    defeat: "I need to train harder.",
+  },
+  Ivor: {
+    intro: "I'm ready to show you my strength.",
+    victory: "Strength wins the day!",
+    defeat: "I need to build more strength.",
   }
 }
 
@@ -2589,6 +2599,14 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
     requirement: CATCH_CHARM_SV,
   },
+  Gwynn: {
+    trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Ivor: {
+    trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  }
 }
 
 type TPwtBattle = {
@@ -11897,7 +11915,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['megashard'],
       pokegearId: gold10P('PKGR_CANARI', 'PKGR_CANARI_GOLD'),
     }
-  },/*
+  },
   Gwynn: {
     allPokemon: [{
       species: Pokemon(P.Banette, {variant:2}),
@@ -11909,8 +11927,12 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Froslass, {variant:2}),
     },{
       species: Pokemon(P.Chandelure, {variant:2}),
-      heldItem: 'chandelurite',
-    },]
+      heldItem: 'chandelureite',
+    },],
+    prizes: {
+      item: ['megashard'],
+      pokegearId: gold10P('PKGR_GWYNN', 'PKGR_GWYNN_GOLD'),
+    }
   },
   Ivor: {
     allPokemon: [{
@@ -11926,8 +11948,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Falinks, {variant:2}),
       heldItem: 'falinksite',
-    },]
-  },
+    },],
+    prizes: {
+      item: ['megashard'],
+      pokegearId: gold10P('PKGR_IVOR', 'PKGR_IVOR_GOLD'),
+    }
+  },/*
   Philippe: {
     allPokemon: [{
       species: Pokemon(P.Steelix, {variant:3}),
@@ -14564,6 +14590,26 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Canari',
         `A famous streamer living in Lumiose City.`)
   },
+  PKGR_GWYNN: {
+    key: 'gwynn', name: 'Gwynn', subtitle: 'Fist of Justice',
+    body: "Ivor's younger sister.",
+    color: 'silver', image: '/images/sprites/trading/gwynn-silver.png',
+    pic: '/images/sprites/quests/face-gwynn.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Gwynn',
+        `Is obstensibly part of the Fist of Justice in Lumiose City. Her older brother is Ivor and though she loves him she doesn't like how oafish he is. She has an affinity for watching Canari streams.`)
+  },
+  PKGR_IVOR: {
+    key: 'ivor', name: 'Ivor', subtitle: 'Fist of Justice',
+    body: 'The mightiest fist of justice.',
+    color: 'silver', image: '/images/sprites/trading/ivor-silver.png',
+    pic: '/images/sprites/quests/face-ivor.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Ivor',
+        `The head of the Fist of Justice in Lumiose City. His younger sister is Gwynn and he loves her. He's a big oaf-type.`)
+  },
   /*
   */
 }
@@ -15180,6 +15226,8 @@ TradingCardRegistry['PKGR_RINTARO_GOLD'] = buildGoldCard('PKGR_RINTARO')
 TradingCardRegistry['PKGR_VINNIE_GOLD'] = buildGoldCard('PKGR_VINNIE')
 TradingCardRegistry['PKGR_TARRAGON_GOLD'] = buildGoldCard('PKGR_TARRAGON')
 TradingCardRegistry['PKGR_CANARI_GOLD'] = buildGoldCard('PKGR_CANARI')
+TradingCardRegistry['PKGR_GWYNN_GOLD'] = buildGoldCard('PKGR_GWYNN')
+TradingCardRegistry['PKGR_IVOR_GOLD'] = buildGoldCard('PKGR_IVOR')
 
 
 

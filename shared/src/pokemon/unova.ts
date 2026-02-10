@@ -128,6 +128,7 @@ export const unovaBuilder = {
       ['Magnitude', 'Double Team'],
       ['Temper Flare', 'Roar'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-499': ensurePkmnBuilder({
     species: 'Pignite', type1: 'Fire', type2: 'Fighting',
@@ -1561,6 +1562,7 @@ export const unovaBuilder = {
       ['Rock Slide', 'Double Team'],
       ['Rage', 'Encore'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-555': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Fire',
@@ -1661,7 +1663,8 @@ export const unovaBuilder = {
       ['Bulldoze', 'Rototiller'],
       ['Seed Bomb', 'Hone Claws'],
       ['Rock Slide', 'Magnitude', 'Wide Guard'],
-    ]
+    ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-558': ensurePkmnBuilder({
     species: 'Crustle', type1: 'Bug', type2: 'Rock',
@@ -2115,6 +2118,7 @@ export const unovaBuilder = {
       ['Uproar', 'Heal Pulse'],
       ['Psybeam', 'Heal Block'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-575': ensurePkmnBuilder({
     species: 'Gothorita', type1: 'Psychic',
@@ -2197,6 +2201,7 @@ export const unovaBuilder = {
       ['Acid', 'Gravity'],
       ['Psybeam', 'Infestation', 'Heal Block'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-578': ensurePkmnBuilder({
     species: 'Duosion', type1: 'Psychic',
@@ -2475,6 +2480,7 @@ export const unovaBuilder = {
       ['Aerial Ace', 'Poison Powder'],
       ['Brutal Swing', 'Swords Dance'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-589': ensurePkmnBuilder({
     species: 'Escavalier', type1: 'Bug', type2: 'Steel',
