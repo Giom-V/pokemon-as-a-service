@@ -50,7 +50,6 @@ export class ZenModeComponent implements OnInit, OnDestroy {
     'Bookmark': 'images/sprites/icons/macro-cosmos-pj-bookmark.png',
     'Sono Qui': 'images/sprites/icons/macro-cosmos-pj-sonoqui.png',
     'Celebrity': 'images/sprites/icons/macro-cosmos-pj-celebrity.png',
-    'Unknown': 'images/sprites/icons/macro-cosmos-pj-unknown.png',
     'Rose of the Rondelands': 'images/sprites/icons/macro-cosmos-pj-roseoftherondelands.png',
     'Defog': 'images/sprites/icons/macro-cosmos-pj-defog.png',
     'Growsures': 'images/sprites/icons/macro-cosmos-pj-growsures.png',
@@ -91,10 +90,11 @@ export class ZenModeComponent implements OnInit, OnDestroy {
 
   constructor(
     private firebaseService: FirebaseService,
-    private locationService: LocationService
+    private locationService: LocationService,
   ) { }
 
   user?: Users.Doc;
+  isGalarian = Math.random() < 0.1;
 
   ngOnInit(): void {
     const [name, url] = randomItem(Object.entries(this.macroCosmosLogos));
@@ -121,6 +121,9 @@ export class ZenModeComponent implements OnInit, OnDestroy {
     });
 
     this.requestFullscreen();
+    if (this.isGalarian) {
+      this.darmanitanImage = 'images/sprites/darmanitanzengalarian.png';
+    }
   }
 
   ngOnDestroy(): void {

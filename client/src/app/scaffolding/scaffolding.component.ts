@@ -7,6 +7,7 @@ import { AfterViewInit, OnDestroy } from '@angular/core';
 import { ElementRef, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { ChildrenOutletContexts } from '@angular/router'
+import { Subscription } from 'rxjs';
 import { Badge } from '../../../../shared/src/badge3';
 import { datastore, get } from '../../../../shared/src/pokemon';
 import { babyProduced } from '../../../../shared/src/platform/breeding-club';
@@ -105,6 +106,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   omniSearch = ''
   omniRes: OmniRes[] = []
   zenMode = false
+  zenListener: Subscription;
 
   get questLabel() {
     const d = new Date()
@@ -233,6 +235,10 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
               this.omniRes = []
               this.omni.nativeElement!.showModal()
             })
+            this.zenListener = this.keyboard.zenModeListener.subscribe(() => {
+              console.debug('Zen mode hotkey received in component')
+              this.zenMode = true
+            });
           }
         }
       } else {
@@ -253,6 +259,9 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnDestroy() {
     this.firebaseListener?.unsubscribe()
+    if (this.zenListener) {
+      this.zenListener.unsubscribe();
+    }
   }
 
   ngAfterViewInit() {

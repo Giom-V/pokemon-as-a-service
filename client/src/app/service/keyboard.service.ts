@@ -30,6 +30,7 @@ export class KeyboardService {
   isInit = false
 
   omniSearchListener = new Subject<boolean>()
+  zenModeListener = new Subject<boolean>()
   allSearchOptions: OmniRes[] = []
 
   constructor(
@@ -121,6 +122,10 @@ export class KeyboardService {
             return this.router.navigate(['/base/farm'])
           case 'KeyZ':
             return this.router.navigate(['/base/purification'])
+          case 'KeyL':
+            console.debug('Zen mode hotkey')
+            this.zenModeListener.next(true)
+            break
         }
         e.preventDefault()
       }

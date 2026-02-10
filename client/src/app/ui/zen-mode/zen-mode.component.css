@@ -3,10 +3,14 @@ dialog {
   height: 100vh;
   max-width: 100vw;
   max-height: 100vh;
-  background: #222;
+  background: linear-gradient(135deg, black, #00008b);
   color: white;
   border: 0;
   padding: 0;
+}
+
+dialog.galarian {
+  background: linear-gradient(135deg, black, #8b0000);
 }
 
 .zen-container {
