@@ -53,12 +53,12 @@
                 {
                   "type": "initial",
                   "maximumWarning": "2000kb",
-                  "maximumError": "7075kb"
+                  "maximumError": "7200kb"
                 },
                 {
                   "type": "anyComponentStyle",
                   "maximumWarning": "2kb",
-                  "maximumError": "6.5kb"
+                  "maximumError": "6.6kb"
                 }
               ],
               "fileReplacements": [

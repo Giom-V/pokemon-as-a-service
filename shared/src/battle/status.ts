@@ -2000,7 +2000,7 @@ export const ConditionMap = {
   Raid9:  RaidDifficulty(9,  6.5,   3,    4,    2),
   Raid10: RaidDifficulty(10, 6,     3,    2.25, 2),
   Raid11: RaidDifficulty(11, 4.5,   2.75, 2,    1.5),
-  Raid13: RaidDifficulty(13, 75,    3,    4,    2),
+  Raid13: RaidDifficulty(13, 80,    3,    4,    2),
 }
 
 export type StatusId = keyof typeof StatusMap;
