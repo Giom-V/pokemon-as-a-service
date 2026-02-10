@@ -97,8 +97,8 @@ export type PwtTrainer =
   // // 'Clover' | 'Coin' | 'Charm' (not enough pkmn)
   // Lumiose
   'Zach' | 'Yvon' | 'Xavi' | 'Rintaro' | 'Vinnie' |
-  'Tarragon' | 'Canari' | 'Gwynn' | 'Ivor'
-  // | 'Philippe' | 'Corbeau' |
+  'Tarragon' | 'Canari' | 'Gwynn' | 'Ivor' | 'Philippe' | 'Corbeau'
+  // |
   // 'Lebanne' | 'Jacinthe' | 'Griselle' | 'Grisham' |
   // 'Taunie' | 'Lida' | 'Naveen'
 
@@ -1511,7 +1511,17 @@ export const PwtDialogs: TPwtDialog = {
     intro: "I'm ready to show you my strength.",
     victory: "Strength wins the day!",
     defeat: "I need to build more strength.",
-  }
+  },
+  Philippe: {
+    intro: "The Rust Syndicate won't back down!",
+    victory: "I didn't let my boss down!",
+    defeat: "Mr. Corbeau I am sorry!"
+  },
+  Corbeau: {
+    intro: "I am the boss of the Rust Syndicate. I will win this battle.",
+    victory: "I am the boss, I win all battles!",
+    defeat: "I am the boss, I can't believe I lost!"
+  },
 }
 
 type TPwtSelection = {
@@ -2604,6 +2614,14 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_SV,
   },
   Ivor: {
+    trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Philippe: {
+    trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Corbeau: {
     trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
     requirement: CATCH_CHARM_SV,
   }
@@ -11953,7 +11971,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['megashard'],
       pokegearId: gold10P('PKGR_IVOR', 'PKGR_IVOR_GOLD'),
     }
-  },/*
+  },
   Philippe: {
     allPokemon: [{
       species: Pokemon(P.Steelix, {variant:3}),
@@ -11966,7 +11984,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Skarmory, {variant:3}),
       heldItem: 'skarmoryite',
-    },]
+    },],
+    prizes: {
+      item: ['megashard'],
+      pokegearId: gold10P('PKGR_PHILIPPE', 'PKGR_PHILIPPE_GOLD'),
+    }
   },
   Corbeau: {
     allPokemon: [{
@@ -11982,8 +12004,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Scolipede, {variant:3}),
       heldItem: 'scolipedite',
-    },]
-  },
+    },],
+    prizes: {
+      item: ['megashard'],
+      pokegearId: gold10P('PKGR_CORBEAU', 'PKGR_CORBEAU_GOLD'),
+    }
+  },/*
   Lebanne: {
     allPokemon: [{
       species: Pokemon(P.Noivern, {variant:4}),
@@ -14610,6 +14636,26 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Ivor',
         `The head of the Fist of Justice in Lumiose City. His younger sister is Gwynn and he loves her. He's a big oaf-type.`)
   },
+  PKGR_PHILIPPE: {
+    key: 'philippe', name: 'Philippe', subtitle: 'Rust Syndicate',
+    body: 'A member of the Rust Syndicate.',
+    color: 'silver', image: '/images/sprites/trading/philippe-silver.png',
+    pic: '/images/sprites/quests/face-philippe.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Philippe',
+        `The leader of the Rust Syndicate, a group of thieves operating in Lumiose City.`)
+  },
+  PKGR_CORBEAU: {
+    key: 'corbeau', name: 'Corbeau', subtitle: 'Rust Syndicate',
+    body: 'A member of the Rust Syndicate.',
+    color: 'silver', image: '/images/sprites/trading/corbeau-silver.png',
+    pic: '/images/sprites/quests/face-corbeau.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Corbeau',
+        `The leader of the Rust Syndicate, a group of thieves operating in Lumiose City.`)
+  }
   /*
   */
 }
@@ -15228,6 +15274,8 @@ TradingCardRegistry['PKGR_TARRAGON_GOLD'] = buildGoldCard('PKGR_TARRAGON')
 TradingCardRegistry['PKGR_CANARI_GOLD'] = buildGoldCard('PKGR_CANARI')
 TradingCardRegistry['PKGR_GWYNN_GOLD'] = buildGoldCard('PKGR_GWYNN')
 TradingCardRegistry['PKGR_IVOR_GOLD'] = buildGoldCard('PKGR_IVOR')
+TradingCardRegistry['PKGR_PHILIPPE_GOLD'] = buildGoldCard('PKGR_PHILIPPE')
+TradingCardRegistry['PKGR_CORBEAU_GOLD'] = buildGoldCard('PKGR_CORBEAU')
 
 
 
