@@ -3,7 +3,7 @@
   <p>Your items are here, split into several pockets.</p>
 </collapsible-card>
 
-<div *ngFor="let key of categories">
+<div *ngFor="let key of categories" [id]="key" style="scroll-margin-top: 64px">
   <collapsible-card *ngIf="categoryAttributes[key].active != false">
     <span title>
       <mat-icon>{{categoryAttributes[key].icon}}</mat-icon>
@@ -50,6 +50,16 @@
       </tr>
     </table>
   </collapsible-card>
+</div>
+
+<div style="height: 80px;"></div>
+
+<div id="bag-toolbar" [style.width]="toolbarWidth" [style.left]="toolbarLeft">
+  <ng-container *ngFor="let key of categories">
+    <a mat-mini-fab (click)="window.location.hash = key" *ngIf="categoryAttributes[key].active != false" [title]="categoryAttributes[key].label">
+      <mat-icon>{{categoryAttributes[key].icon}}</mat-icon>
+    </a>
+  </ng-container>
 </div>
 
 <pokemon-dialog #pokemon show="false"></pokemon-dialog>

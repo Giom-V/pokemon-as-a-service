@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, HostListener } from '@angular/core';
 import { LinksService } from 'src/app/links.service';
 import { FirebaseService, FirebaseListener } from 'src/app/service/firebase.service';
 import { ITEMS, Item, ItemId, categoryKeys, categoryAttributes, Category } from '../../../../../shared/src/items-list';
@@ -41,7 +41,7 @@ interface SelectedItem {
   templateUrl: './page-bag.component.html',
   styleUrls: ['./page-bag.component.css']
 })
-export class PageBagComponent implements OnInit, OnDestroy {
+export class PageBagComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('tutorial') tutorial: ElementRef
   @ViewChild('spin') dialogSpin: ElementRef
@@ -59,12 +59,16 @@ export class PageBagComponent implements OnInit, OnDestroy {
   categories = categoryKeys
   categoryAttributes = categoryAttributes
   spinSubject: Subject<UserSpin> = new Subject()
+  window: any = window
+  toolbarWidth = '100%'
+  toolbarLeft = '0px'
 
   constructor(
     private firebase: FirebaseService,
     private links: LinksService,
     private snackbar: MatSnackBar,
     private dialogs: ManagerService,
+    private elementRef: ElementRef,
   ) {
     for (const c of this.categories) {
       this.bag[c] = []
@@ -130,6 +134,17 @@ export class PageBagComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.firebaseListener?.unsubscribe()
+  }
+
+  ngAfterViewInit() {
+    setTimeout(() => this.updateToolbar(), 3000)
+  }
+
+  @HostListener('window:resize')
+  updateToolbar() {
+    const rect = this.elementRef.nativeElement.getBoundingClientRect()
+    this.toolbarWidth = `${rect.width - 32}px`
+    this.toolbarLeft = `${rect.left + 8}px`
   }
 
   useItem(itemId: ItemId | string) {
