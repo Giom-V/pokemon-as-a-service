@@ -22,10 +22,10 @@
 <div *ngIf="useCel && celPct && !xlong">
   <mat-progress-bar mode="determinate" [value]="celPct" class="long"></mat-progress-bar>
 </div>
-<mat-slide-toggle [(ngModel)]="duplicate" (click)="resetDuplicate()">
+<mat-slide-toggle [(ngModel)]="duplicate" (click)="resetDuplicate()" aria-label="Filter duplicates">
   <mat-icon>content_copy</mat-icon>
 </mat-slide-toggle>
-<mat-slide-toggle [(ngModel)]="useCel">
+<mat-slide-toggle [(ngModel)]="useCel" aria-label="Use CEL expressions">
   <mat-icon>memory</mat-icon>
 </mat-slide-toggle>
 <br><br>

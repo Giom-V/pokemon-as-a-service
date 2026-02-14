@@ -4,10 +4,6 @@
   --pkmn-size: 40px;
 }
 
-:host(.completed-boss), :host(.classified) {
-  --pkmn-size: 120px;
-}
-
 :host(.completed-boss) img {
   cursor: initial;
 }
@@ -115,6 +111,11 @@ img {
 
 :host(.xxl) img, img.xxl {
   --pkmn-size: 44px;
+}
+
+:host(.completed-boss), :host(.completed-boss) img,
+:host(.classified), :host(.classified) img {
+  --pkmn-size: 120px;
 }
 
 img.teranormal {
