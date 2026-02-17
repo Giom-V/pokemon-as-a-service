@@ -3156,7 +3156,8 @@ export const unovaBuilder = {
       ['Ancient Power', 'Reflect'],
       ['Ice Shard', 'Night Slash', 'Sharpen'],
       ['Signal Beam', 'Acid Armor'],
-      ['Blizzard', 'Flash Cannon', 'Hail']
+      ['Blizzard', 'Flash Cannon', 'Hail'],
+      ['Chilling Water', 'Aurora Veil'],
     ],
   }),
   'potw-616': ensurePkmnBuilder({

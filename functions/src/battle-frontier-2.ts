@@ -233,6 +233,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       } else {
           const querySnapshot = await db.collection('battleStadium')
           .where('tier', '==', tier)
+          .where('userId', '!=', userId)
           .orderBy('timestamp', 'desc')
           .limit(1)
           // .get<BattleStadiumDoc>()
@@ -493,7 +494,8 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
     for (let i = 0; i < 3; i++) {
       const opponentEntry = randomItem(opponentEntries.allPokemon)
       opponent.push(opponentEntry.species)
-      // opponentHeldItems.push(opponent.heldItem) // TODO
+      // Use a PokeBall as a default held item that does nothing
+      opponentHeldItems.push(opponentEntry.heldItem ?? 'pokeball')
     }
 
     // 2. Generate Battle Stadium Doc

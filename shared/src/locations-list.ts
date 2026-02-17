@@ -117,6 +117,7 @@ export type Timezone =
   'America/Denver' /* US/Mountain */ |
   'America/Edmonton' |
   'America/Los_Angeles' /* US/Pacific */ |
+  'America/Montevideo' |
   'America/Montreal' |
   'America/New_York' /* US/Eastern */ |
   'America/Lima' |
@@ -1966,6 +1967,16 @@ export const Globe = {
     weatherSummer:{Thunderstorm:0.125,Cloudy:0.1,Rain:0.05, Windy: 0.075},
     weatherAutumn:{"Diamond Dust":0.001,Cloudy:0.1,Rain:0.05,Thunderstorm:0.05,Snow:0.15, Windy: 0.05},
     weatherWinter:{Thunderstorm:0.05,Rain:0,"Diamond Dust":0.01,Snow:0.35,Cloudy:0.15, Windy: 0.05},
+  }),
+  'UY-MVD': assert<Location>({
+    label:"Montevideo", region:"South America", terrain:"Rainforest", flag: '🇺🇾', id: 166,
+    hemiLat: 'South', hemiLong: 'West', timezone: 'America/Montevideo', vivillon: 'marine',
+    latitude: -34.91, longitude: -56.19,
+    fact: "The first FIFA world cup was held in this city.",
+    weatherSpring:{Cloudy:0.1,Rain:0.075,'Heat Wave':0.1,Thunderstorm:0.1,Windy:0.025},
+    weatherSummer:{Cloudy:0.1,Rain:0.15,'Heat Wave':0.05,Thunderstorm:0.05,Windy:0.025},
+    weatherAutumn:{Cloudy:0.1,Rain:0.075,'Heat Wave':0.05,Thunderstorm:0.1,Windy:0.025},
+    weatherWinter:{Cloudy:0.1,Rain:0.1,'Heat Wave':0.1,Thunderstorm:0.1,Windy:0.025},
   }),
   'ZA-JNB': assert<Location>({
     label:"Johannesburg", region:"Africa / Middle East", terrain:"Grasslands", flag: '🇿🇦', id: 153,

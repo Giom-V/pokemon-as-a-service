@@ -1463,7 +1463,8 @@ export const kalosBuilder = {
       ['Psyshock'],
       ['Magical Leaf', 'Charm'],
       ['Weather Ball', 'Heal Bell'],
-      ['Hyper Voice_Pixelate', 'Mystical Fire', 'Refresh']
+      ['Hyper Voice_Pixelate', 'Mystical Fire', 'Refresh'],
+      ['Pay Day', 'Happy Hour'],
     ],
   }),
   'potw-701': ensurePkmnBuilder({

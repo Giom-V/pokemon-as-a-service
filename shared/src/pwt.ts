@@ -12003,7 +12003,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Garbodor, {variant:3}),
     },{
       species: Pokemon(P.Scolipede, {variant:3}),
-      heldItem: 'scolipedite',
+      heldItem: 'scolipedeite',
     },],
     prizes: {
       item: ['megashard'],

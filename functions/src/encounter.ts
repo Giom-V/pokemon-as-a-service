@@ -63,13 +63,15 @@ export function deduplicate(
     if (!db?.needForm && !badges.has(badge.toString())) {
       return true
     }
-    // If the selection is <East> Shellos and I don't have it, make it available
-    // If the selection is <null> Shellos this test case is skipped
-    if(badge.form !== undefined && !badges.has(badge.toString())) {
-      return true
-    }
-    if(badge.form === undefined && !db?.syncableForms?.some((form) => badges.has(setForm(id, form)))) {
-      return true
+    if (db?.needForm) {
+      // If the selection is <East> Shellos and I don't have it, make it available
+      // If the selection is <null> Shellos this test case is skipped
+      if(badge.form !== undefined && !badges.has(badge.toString())) {
+        return true
+      }
+      if(badge.form === undefined && !db.syncableForms.some((form) => badges.has(setForm(id, form)))) {
+        return true
+      }
     }
     return false
   })

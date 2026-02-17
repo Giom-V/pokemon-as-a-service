@@ -2561,6 +2561,7 @@ export const sinnohBuilder = {
       ['X-Scissor', 'Charm'],
       ['Seed Bomb', 'Iron Tail', 'Heal Bell'],
       ['Razor Leaf', 'Hyper Voice', 'Synthesis'],
+      ['Mud Shot', 'Roar'],
     ]
   }),
   'potw-471': ensurePkmnBuilder({
@@ -2588,6 +2589,7 @@ export const sinnohBuilder = {
       ['Iron Tail', 'Charm'],
       ['Signal Beam', 'Heal Bell'],
       ['Hyper Voice', 'Refresh'],
+      ['Chilling Water', 'Roar'],
     ],
   }),
   'potw-472': ensurePkmnBuilder({

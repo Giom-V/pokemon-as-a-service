@@ -3048,6 +3048,7 @@ export const hoennBuilder = {
       ['Iron Tail', 'Screech'],
       ['Ice Punch', 'Camouflage'],
       ['Swift', 'Rock Slide', 'Wonder Room'],
+      ['First Impression', 'Flash'],
     ],
     shiny: 'WILD', weight: 22,
   }),
