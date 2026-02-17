@@ -7423,6 +7423,22 @@ export const bosses = [
     Potw(P.Leafeon, {var:5}),
     Potw(P.Glaceon, {var:5}),
     Potw(P.Sylveon, {var:5}),
+    Potw(P.Tangrowth, {var:3}),
+    Potw(P.Breloom, {var:5}),
+    Potw(P.Sceptile, {var:2}),
+    Potw(P.Parasect, {var:5}),
+    Potw(P.Toxicroak, {var:2}),
+    Potw(P.Blissey, {var:3}),
+    Potw(P.Swampert, {var:2}),
+    Potw(P.Cloyster, {var:5}),
+    Potw(P.Blaziken, {var:2}),
+    Potw(P.Dodrio, {var:5}),
+    Potw(P.Farfetchd, {var:5}),
+    Potw(P.Rabsca, {var:3}),
+    Potw(P.Vespiquen, {var:3}),
+    Potw(P.Arcanine, {var:5}),
+    Potw(P.Drapion, {var:2}),
+    Potw(P.Dewgong, {var:5}),
   ]
 ]
 
