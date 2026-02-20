@@ -14,6 +14,7 @@
     <sprite-item *ngIf="!m.icon" item="{{m.items[0]}}"></sprite-item>
     {{m.name}}
   </span>
+  <img *ngIf="m.logo" class="logo" [src]="m.logo" alt="{{m.name}} logo">
   <mart-section label=""
     items="{{m.items}}"
     mode="buy"

@@ -11,6 +11,7 @@ interface Merchant {
   items: ItemId[]
   currency: ItemId
   icon?: string
+  logo?: string
 }
 
 @Component({
@@ -65,6 +66,7 @@ export class PageBazaarComponent implements OnInit, OnDestroy {
         key: b[0],
         currency: b[1].currency,
         icon: b[1].icon,
+        logo: b[1].logo ? `/images/sprites/icons/${b[1].logo}.png` : undefined,
         items: items.map(i => i.name),
         name: b[1].name
       }

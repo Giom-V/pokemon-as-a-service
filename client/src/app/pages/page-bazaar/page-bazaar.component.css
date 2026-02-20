@@ -1,3 +1,11 @@
 span[title] sprite-item, span[title] mat-icon {
   vertical-align: middle;
 }
+
+.logo {
+  position: absolute;
+  right: 16px;
+  top: 20px;
+  opacity: 0.3;
+  height: calc(100% - 40px);
+}
