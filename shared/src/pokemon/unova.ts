@@ -2625,6 +2625,7 @@ export const unovaBuilder = {
       ['Double Slap', 'Wide Guard'],
       ['Liquidation', 'Knock Off', 'Refresh'],
       ['Surf', 'Blizzard', 'Heal Pulse'],
+      ['Alluring Voice', 'Play Nice'],
     ],
   }),
   'potw-595': ensurePkmnBuilder({
