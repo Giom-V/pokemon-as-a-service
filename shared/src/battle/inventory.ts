@@ -1864,7 +1864,7 @@ export const Inventory: Inventory = {
   zygardeite: {
     onEnterBattle: (caster) => {
       if (caster.badge.personality.form === 'complete') {
-        return performMegaEvolution(caster, Potw(P.Floette, {form:'complete'}))
+        return performMegaEvolution(caster, Potw(P.Zygarde, {form:'complete'}))
       }
       const log = new Log()
       log.add('The Zygardite did not work on your Pokémon.')
