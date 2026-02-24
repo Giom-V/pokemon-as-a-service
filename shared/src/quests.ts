@@ -3,7 +3,7 @@ import * as P from './gen/type-pokemon'
 import * as I from './gen/type-pokemon-ids'
 import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
-import { BadgeId } from "./pokemon/types"
+import { BadgeId, Type } from "./pokemon/types"
 import { regions } from "./pokedex"
 import { ItemId, ITEMS } from "./items-list"
 import { Badge, Personality } from "./badge3"
@@ -110,6 +110,11 @@ export interface Medal {
    * the `hints.count` value.
    */
   condition: (payload: L.Requirements) => number
+  /**
+   * A function that is run in the backend as-needed to decide if the given
+   * achievement should be incremented.
+   */
+  shouldIncrementCount?: (capturedPokemon: BadgeId) => boolean
   /**
    * The user-facing title for this medal.
    */
@@ -2723,10 +2728,16 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   }, ]
 }]
 
+function isBadgeType(badge: BadgeId, type: Type): boolean {
+  const db = get(badge)!
+  return db.type1 === type || db.type2 === type
+}
+
 export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-fighting',
   title: 'Black Belt',
   condition: L.countType('Fighting'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Fighting'),
   hints: [{
     description: 'Catch 100 Fighting-type Pokémon.',
     count: 100,
@@ -2764,6 +2775,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-steel',
   title: 'Scientist', /* Scientist */
   condition: L.countType('Steel'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Steel'),
   hints: [{
     description: 'Catch 100 Steel-type Pokémon.',
     count: 100,
@@ -2797,6 +2809,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-rock',
   title: 'Hiker',
   condition: L.countType('Rock'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Rock'),
   hints: [{
     description: 'Catch 100 Rock-type Pokémon.',
     count: 100,
@@ -2834,6 +2847,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-grass',
   title: 'Gardener', /* Jr Trainer sprite */
   condition: L.countType('Grass'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Grass'),
   hints: [{
     description: 'Catch 100 Grass-type Pokémon.',
     count: 100,
@@ -2859,6 +2873,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-water',
   title: 'Swimmer',
   condition: L.countType('Water'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Water'),
   hints: [{
     description: 'Catch 100 Water-type Pokémon.',
     count: 100,
@@ -2896,6 +2911,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-fire',
   title: 'Fire Breather', /* OKAY It's burglar b/c gen 1 */
   condition: L.countType('Fire'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Fire'),
   hints: [{
     description: 'Catch 151 Fire-type Pokémon.',
     count: 151, /* More as a way to track the Victini quest */
@@ -2917,6 +2933,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-psychic',
   title: 'Psychic Master',
   condition: L.countType('Psychic'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Psychic'),
   hints: [{
     description: 'Catch 151 Psychic-type Pokémon.',
     count: 151, /* More as a way to track the Victini quest */
@@ -2946,6 +2963,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-flying',
   title: 'Bird Keeper',
   condition: L.countType('Flying'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Flying'),
   hints: [{
     description: 'Catch 100 Flying-type Pokémon.',
     count: 100,
@@ -2971,6 +2989,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-bug',
   title: 'Bug Catcher',
   condition: L.countType('Bug'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Bug'),
   hints: [{
     description: 'Catch 100 Bug-type Pokémon.',
     count: 100,
@@ -2996,6 +3015,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-electric',
   title: 'Engineer',
   condition: L.countType('Electric'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Electric'),
   hints: [{
     description: 'Catch 100 Electric-type Pokémon.',
     count: 100,
@@ -3025,6 +3045,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-ghost',
   title: 'Channeler',
   condition: L.countType('Ghost'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Ghost'),
   hints: [{
     description: 'Catch 108 Ghost-type Pokémon.',
     count: 108,
@@ -3046,6 +3067,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-dragon',
   title: 'Cool Trainer',
   condition: L.countType('Dragon'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Dragon'),
   hints: [{
     description: 'Catch 100 Dragon-type Pokémon.',
     count: 100,
@@ -3079,6 +3101,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-fairy',
   title: 'Lass',
   condition: L.countType('Fairy'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Fairy'),
   hints: [{
     description: 'Catch 100 Fairy-type Pokémon.',
     count: 100,
@@ -3116,6 +3139,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-dark',
   title: 'Rocker',
   condition: L.countType('Dark'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Dark'),
   hints: [{
     description: 'Catch 100 Dark-type Pokémon.',
     count: 100,
@@ -3137,6 +3161,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-ice',
   title: 'Winter Sportsperson',
   condition: L.countType('Ice'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Ice'),
   hints: [{
     description: 'Catch 100 Ice-type Pokémon.',
     count: 100,
@@ -3158,6 +3183,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-normal',
   title: 'Poké Maniac',
   condition: L.countType('Normal'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Normal'),
   hints: [{
     description: 'Catch 100 Normal-type Pokémon.',
     count: 100,
@@ -3183,6 +3209,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-ground',
   title: 'Tamer',
   condition: L.countType('Ground'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Ground'),
   hints: [{
     description: 'Catch 100 Ground-type Pokémon.',
     count: 100,
@@ -3208,6 +3235,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-poison',
   title: 'Biker',
   condition: L.countType('Poison'),
+  shouldIncrementCount: (badge) => isBadgeType(badge, 'Poison'),
   hints: [{
     description: 'Catch 100 Poison-type Pokémon.',
     count: 100,
@@ -3233,6 +3261,7 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'catch-champ',
   title: 'Catching Champion',
   condition: ({pokemon}) => [...myPokemon(pokemon)].map(([k, v]) => v).reduce((p, c) => p + c),
+  shouldIncrementCount: () => true,
   hints: [{
     description: 'Catch 50 Pokémon.',
     count: 50,

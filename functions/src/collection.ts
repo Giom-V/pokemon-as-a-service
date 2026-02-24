@@ -34,6 +34,7 @@ import spacetime from 'spacetime'
 import {assignMarks} from '../../shared/src/ribbon-marks'
 import { RuntimeOptions } from 'firebase-functions';
 import {isAdmin} from './platform/game-config'
+import { updatePlayerAchievements } from './achievement-tracker';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -442,7 +443,8 @@ exports.throw = functions.runWith(throwRuntime).https.onCall(async (data: F.Thro
       }
    
       const {researchCurrent} = await accomodateResearch(user as Users.Doc, badge.toLegacyString(), pokeball)
-  
+      await updatePlayerAchievements(userId, badge.toString())
+
       try {
         await transaction.update(ref, {
           pokemon: user.pokemon,

@@ -504,6 +504,23 @@ export interface PurificationChamber {
   chambers: Chamber[]
 }
 
+// Also applies to achievements. See `quests.ts`.
+// /quests/<user-id>
+export interface Quest {
+  /** Record of badge ID to the condition count (see Medal type)
+   * For some, like gender collecting, this should be a set
+   */
+  achievements: Record<string, number|string[]>
+  /** Record of quest ID as key */
+  quests: Record<string, {
+    /** Current count of what quest steps have already been done. */
+    lastCompleted: number
+    /** Marks if quest reward has been claimed.
+     * Can we used in the future to replace User.hiddenItemsFound */
+    claimed: boolean
+  }>
+}
+
 export namespace F {
   // Call auction_bid
   export namespace AuctionBid {
