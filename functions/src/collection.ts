@@ -443,7 +443,7 @@ exports.throw = functions.runWith(throwRuntime).https.onCall(async (data: F.Thro
       }
    
       const {researchCurrent} = await accomodateResearch(user as Users.Doc, badge.toLegacyString(), pokeball)
-      await updatePlayerAchievements(userId, badge.toString())
+      await updatePlayerAchievements(userId, badge.toLegacyString())
 
       try {
         await transaction.update(ref, {

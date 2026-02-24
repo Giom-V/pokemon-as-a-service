@@ -295,3 +295,16 @@ export interface DbTradeRoom {
   timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
   trades: number | FirebaseFirestore.FieldValue
 }
+
+// Also applies to achievements. See `quests.ts`.
+// /quests/<user-id>
+export interface Quest {
+  /** Record of badge ID to the condition count (see Medal type) */
+  achievements: Record<string, number | FieldValue>
+  /** Record of quest ID as key */
+  quests: Record<string, {
+    /** Current count of what quest steps have already been done. */
+    lastCompleted: number | FieldValue
+
+  }>
+}

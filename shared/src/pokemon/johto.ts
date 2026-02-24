@@ -424,7 +424,7 @@ export const johtoBuilder = {
       ['Shadow Claw', 'Agility'],
       ['Ice Punch', 'Knock Off', 'Defense Curl'],
       ['Hyper Voice', 'Surf', 'Follow Me'],
-      ['Retaliate', 'Brutal Swing', 'Tidy Up'],
+      ['Tidy Up', 'Brutal Swing', 'Tail Whip'],
     ],
     shadowMoves: ['Shadow Rush'],
     tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Treasure Cup'],
