@@ -69,7 +69,7 @@ export function deduplicate(
       if(badge.form !== undefined && !badges.has(badge.toString())) {
         return true
       }
-      if(badge.form === undefined && !db.syncableForms.some((form) => badges.has(setForm(id, form)))) {
+      if(badge.form === undefined && !db.syncableForms?.some((form) => badges.has(setForm(id, form)))) {
         return true
       }
     }

@@ -4633,6 +4633,8 @@ interface Bazaar {
   maxItems?: number
   /** Material Icon */
   icon?: string
+  /** String to larger-sized corporate logo (like Macro Cosmos subsidiary) */
+  logo?: string
   currency: Currency,
   items: BazaarItems | BazaarFn
 }
@@ -4853,6 +4855,7 @@ export const BAZAAR = {
   }),
   olivineport: assert<Bazaar>({
     name: 'Olivine Port', icon: 'sailing',
+    logo: 'macro-cosmos-pj-surfshipping',
     isOpen: (_, __, r) => {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
         return BAZAAR_CLOSED
@@ -4908,6 +4911,7 @@ export const BAZAAR = {
   }),
   vitaminClerk: assert<Bazaar>({
     name: 'Vitamin Clerk', icon: 'medication',
+    logo: 'macro-cosmos-pj-no1pharmacy',
     isOpen: (date, items) => {
       const hours = new Date(date).getUTCHours()
       // Open at seedy hours
@@ -5014,6 +5018,7 @@ export const BAZAAR = {
   }),
   platinumTreasureHunter: assert<Bazaar>({
     name: 'Platinum Treasure Hunter', icon: 'paid',
+    logo: 'macro-cosmos-pj-galarminerals',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -5044,6 +5049,7 @@ export const BAZAAR = {
   }),
   platinumGhost: assert<Bazaar>({
     name: 'Appliances Depot', icon: 'kitchen',
+    logo: 'macro-cosmos-tech',
     isOpen: (date, items) => {
       if (items.brokenfan >= 1 &&
           items.brokenfridge >= 1 &&
@@ -5080,6 +5086,7 @@ export const BAZAAR = {
   }),
   platinumGardener: assert<Bazaar>({
     name: 'Floaroma Gardener', icon: 'filter_vintage',
+    logo: 'macro-cosmos-pj-rondofloral',
     isOpen: (_, items) => {
       if (items.gracidea >= 1) {
         return BAZAAR_SOLDOUT
@@ -5328,6 +5335,7 @@ export const BAZAAR = {
   }),
   battleTower: assert<Bazaar>({
     name: 'Battle Tower Shop', icon: 'sports_mma',
+    logo: 'macro-cosmos-rosetower',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -5407,6 +5415,7 @@ export const BAZAAR = {
   }),
   dentures: assert<Bazaar>({
     name: 'Safari Zone Delivery', icon: 'delivery_dining',
+    logo: 'macro-cosmos-pj-pelippercouriers',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
       const dow = timestamp.getUTCDay()
@@ -5444,6 +5453,7 @@ export const BAZAAR = {
   }),
   apotheke: assert<Bazaar>({
     name: 'Apotheke', icon: 'medication_liquid',
+    logo: 'macro-cosmos-pj-no1pharmacy',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -5467,6 +5477,7 @@ export const BAZAAR = {
   }),
   ramanass: assert<Bazaar>({
     name: 'Ramanas Park', icon: 'park',
+    logo: 'macro-cosmos-pj-roseoftherondelands',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -5553,6 +5564,7 @@ export const BAZAAR = {
   }),
   ramanasl: assert<Bazaar>({
     name: 'Ramanas Park', icon: 'park',
+    logo: 'macro-cosmos-pj-roseoftherondelands',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -5621,6 +5633,7 @@ export const BAZAAR = {
   // https://bulbapedia.bulbagarden.net/wiki/Stow-on-Side#Bargain_shop
   stowonside: assert<Bazaar>({
     name: 'Stow-On-Side Trading Post', icon: 'brush',
+    logo: 'macro-cosmos-pj-porcini',
     isOpen: (_, __, r) => {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
         return BAZAAR_CLOSED
@@ -5673,6 +5686,7 @@ export const BAZAAR = {
   }),
   armorite: assert<Bazaar>({
     name: 'Isle of Armor Vending', icon: 'shield',
+    logo: 'macro-cosmos-pj-turffieldorchards',
     isOpen: (_, __, r) => {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
         return BAZAAR_CLOSED
@@ -5688,6 +5702,7 @@ export const BAZAAR = {
   }),
   dynite: assert<Bazaar>({
     name: 'Freezington Convenience', icon: 'ac_unit',
+    logo: 'macro-cosmos-pj-northerndelights',
     isOpen: (_, __, r) => {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
         return BAZAAR_CLOSED
@@ -5745,6 +5760,7 @@ export const BAZAAR = {
   }),
   kofu: assert<Bazaar>({
     name: 'Kofu Lounge', icon: 'set_meal',
+    logo: 'paldea-dlc2',
     isOpen: (_, __, r) => {
       if (!r.items['glimmeringcharm']) {
         return BAZAAR_CLOSED
@@ -5813,6 +5829,7 @@ export const BAZAAR = {
   }),
   deli: assert<Bazaar>({
     name: 'Deli Cioso', icon: 'soup_kitchen',
+    logo: 'paldea-chica',
     isOpen: (_, __, r) => {
       if (!r.items['glimmeringcharm']) {
         return BAZAAR_CLOSED
@@ -5989,6 +6006,7 @@ export const BAZAAR = {
   }),
   kitakami: assert<Bazaar>({
     name: 'Abandoned Apple Stall', icon: 'food_bank',
+    logo: 'paldea-ortiga',
     isOpen: (_, __, r) => {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SV)) {
         return BAZAAR_CLOSED
@@ -6008,16 +6026,16 @@ export const BAZAAR = {
     }]
   }),
   rancine: assert<Bazaar>({
-    name: 'Rancine Construction', icon: '',
-        isOpen: (_, __, r) => {
-      if (!r.items.dragoniteite || r.items.dragoniteite <= 0) {
-        return BAZAAR_CLOSED
-      }
+    name: 'Rancine Construction', icon: 'roofing',
+    logo: 'lumiose-canari',
+    isOpen: (_, __, r) => {
+      // if (!r.items.dragoniteite || r.items.dragoniteite <= 0) {
+      //   return BAZAAR_CLOSED
+      // }
       return BAZAAR_OPEN
     },
     currency: 'colorfulscrew',
     items: [{
-      // FIXME
       name: 'canaribread',
       rate: 3,
     }]

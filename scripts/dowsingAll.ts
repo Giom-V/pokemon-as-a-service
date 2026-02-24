@@ -15,22 +15,20 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-'3UYBprpDe9NS1QvSXRmX', // potw-encounter-egg          undefined
-'7o3waywP7uYsH27SIzFf', // potw-npc-radio          undefined
-'Honpkyc6jVDMm9ckAsLZ', // potw-encounter-surfing          potw-278
-'IX3cQrNZ3VGYuozIDFPF', // potw-encounter-rocksmash          potw-222
-'MJBogGAlXBcxDwYUJQzW', // potw-npc-steven          moonstone
-'OygCHlCnJ2WznivIFoX3', // potw-item-pokeball          pokeball
-'bwu4e21Z77P63YUrlpqe', // potw-npc-haircutbros          undefined
-'d0Qe0SRChf4DKmeBhUwp', // potw-encounter-headbutt          potw-102
-'ddxZIGM7UHNXf4Ru9ilr', // potw-encounter-fishing          potw-976
-'fNb4v8GSyj8YIhaIVPbK', // potw-encounter-grass          potw-441
-'kjglraVG7UTuwouqZbuA', // potw-encounter-honey          potw-415-male
-'paDB9ad7KkDO4EKPMycN', // potw-npc-steven          potw-117
-'rNdGkpVlgJ3uLJs05mHU', // potw-item-pinkapricorn          loveball
-'swx32Vh17jshFRJbIzjM', // potw-location-cave          potw-218
-'unown-potw-388', // undefined          undefined
-'unown-potw-389', // undefined          undefined
+'3oDZ8jaWeE1vWxYDFBUm', // potw-encounter-egg          undefined
+'BkT97sQPqo5R4xa8ry8L', // potw-item-pokeball          pokeball
+'DGKFWzX4eVAVyfSMg3w7', // potw-encounter-surfing          potw-072
+'G0xpGP57kGScPZqh2rKi', // potw-item-whiteapricorn          fastball
+'GKn7EiJNZnwhEVr6L5PD', // potw-encounter-headbutt          potw-214
+'GM7d0gmE9jgQZSCE2RhM', // potw-location-cave          potw-303
+'HtLOWo1OofzIEtktdZDl', // potw-encounter-grass          potw-451
+'IKciVHCrnI2XhY70UQrl', // potw-npc-steven          waterstone
+'UraMbiNTPfnNyrSdDqEr', // potw-encounter-rocksmash          potw-688
+'VyeOA9qrOFf9QHWqhikb', // potw-npc-steven          potw-042
+'ePoIwqGHz3piQEcACaKz', // potw-npc-haircutbros          undefined
+'niRVXGspm16IZrWwwDQ0', // potw-encounter-fishing          potw-120
+'sAeS7tDixmM1eM64L6Vy', // potw-encounter-honey          potw-190
+'vubi9Bf6tEOjuRMnrMNg', // potw-npc-radio          undefined
 ]
 
 const APRICORN_BLACK = {
@@ -457,7 +455,7 @@ const FOSSIL_SAIL = () => ({
 const seed = weeklyId
 
 const active = [
-  DOWSE_GRASS(P.Gible),
+  DOWSE_GRASS(P.Croagunk),
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
