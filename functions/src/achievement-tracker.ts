@@ -23,11 +23,12 @@ export const getAchievementProgress = async (userId: string): Promise<Quest> => 
 export const iteratePlayerAchievements = async (userQuests: Quest, capturedPokemon?: BadgeId, item?: ItemId) => {
   if (capturedPokemon) {
     CATCH_TYPE_ACHIEVEMENTS.forEach(achievement => {
-      if (userQuests[achievement.badge] === undefined) {
-        userQuests[achievement.badge] = 0
+      const key = achievement.badge
+      if (userQuests.achievements[key] === undefined) {
+        userQuests.achievements[key] = 0
       }
       if (achievement.shouldIncrementCount?.(capturedPokemon!)) {
-        userQuests[achievement.badge] = FieldValue.increment(1)
+        userQuests.achievements[key] = FieldValue.increment(1)
       }
     })
   }
