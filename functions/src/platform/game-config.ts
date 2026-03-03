@@ -5,13 +5,9 @@ import { weeklyId } from '../../../shared/src/platform/weekly';
 export const GROUP_BADGE_ID = weeklyId
 
 export const MAIL_BADGES = {
-  'potw-387': 'Turtwig',
-  'potw-388': 'Grotle',
-  'potw-389': 'Torterra',
-  'potw-390': 'Chimchar',
-  'potw-391': 'Monferno',
-  'potw-392': 'Infernape',
   'potw-393': 'Piplup',
+  'potw-394': 'Prinplup',
+  'potw-395': 'Empoleon',
 }
 
 const trkeys = Object.keys(ITEMS_TRS)

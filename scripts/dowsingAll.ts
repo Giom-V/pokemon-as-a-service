@@ -15,20 +15,21 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-'3oDZ8jaWeE1vWxYDFBUm', // potw-encounter-egg          undefined
-'BkT97sQPqo5R4xa8ry8L', // potw-item-pokeball          pokeball
-'DGKFWzX4eVAVyfSMg3w7', // potw-encounter-surfing          potw-072
-'G0xpGP57kGScPZqh2rKi', // potw-item-whiteapricorn          fastball
-'GKn7EiJNZnwhEVr6L5PD', // potw-encounter-headbutt          potw-214
-'GM7d0gmE9jgQZSCE2RhM', // potw-location-cave          potw-303
-'HtLOWo1OofzIEtktdZDl', // potw-encounter-grass          potw-451
-'IKciVHCrnI2XhY70UQrl', // potw-npc-steven          waterstone
-'UraMbiNTPfnNyrSdDqEr', // potw-encounter-rocksmash          potw-688
-'VyeOA9qrOFf9QHWqhikb', // potw-npc-steven          potw-042
-'ePoIwqGHz3piQEcACaKz', // potw-npc-haircutbros          undefined
-'niRVXGspm16IZrWwwDQ0', // potw-encounter-fishing          potw-120
-'sAeS7tDixmM1eM64L6Vy', // potw-encounter-honey          potw-190
-'vubi9Bf6tEOjuRMnrMNg', // potw-npc-radio          undefined
+'3nS0qAnSq4dfhf0i5kSw', // potw-encounter-grass          potw-453
+'5S0N5AhGBEj76Ee1fGrp', // potw-item-greenapricorn          friendball
+'E5e16v6whxKYbRyrAJZh', // potw-encounter-rocksmash          potw-767
+'JHw6Z8kqFXg3A5nkoW9L', // potw-location-cave          potw-527
+'JSA4OdqvOgeXPdpxXddK', // potw-item-pokeball          pokeball
+'T9DMwAQBo05gzGT3fHsF', // potw-npc-haircutbros          undefined
+'WdL7n87xf3GObeiqoxaC', // potw-npc-steven          thunderstone
+'fCYQWqgOr7HaQWVDRjHZ', // potw-encounter-headbutt          potw-739
+'gwoSrHASZiKchV0ADfHn', // potw-encounter-surfing          potw-131
+'okwIM8JdAYv6p9e4seIT', // potw-npc-radio          undefined
+'uYusnMSHL5yIsOONEG35', // potw-npc-steven          potw-061
+'unown-potw-393', // undefined          undefined
+'yILXVnQkmVjNXRD1qQlu', // potw-encounter-honey          potw-214
+'zWjzsV8aDRyquuDK4Mwi', // potw-encounter-egg          undefined
+'zmmaNq1gEZyXEmcbqfv5', // potw-encounter-fishing          potw-129
 ]
 
 const APRICORN_BLACK = {
@@ -455,7 +456,7 @@ const FOSSIL_SAIL = () => ({
 const seed = weeklyId
 
 const active = [
-  DOWSE_GRASS(P.Croagunk),
+  DOWSE_GRASS(P.Carnivine),
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
