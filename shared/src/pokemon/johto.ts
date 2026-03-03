@@ -3203,7 +3203,8 @@ export const johtoBuilder = {
       ['Blizzard', 'Thunder', 'Fire Blast'],
       ['Take Down', 'Ice Beam', 'Thunderbolt', 'Spore'],
       ['Iron Head', 'Gunk Shot', 'Swords Dance'],
-      ['Boomburst', 'Sludge Wave', 'Surf', 'Lava Plume']
+      ['Boomburst', 'Sludge Wave', 'Surf', 'Lava Plume'],
+      ['Flower Trick', 'Aqua Step', 'Torch Song'],
     ],
     "spAttack": 20,
     "spDefense": 45,

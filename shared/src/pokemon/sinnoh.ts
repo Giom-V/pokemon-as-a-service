@@ -27,6 +27,7 @@ export const sinnohBuilder = {
       ['Bulldoze', 'Synthesis'],
       ['Absorb', 'Rock Climb', 'Withdraw']
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-388': ensurePkmnBuilder({
     species: 'Grotle', type1: 'Grass',
@@ -285,6 +286,7 @@ export const sinnohBuilder = {
       ['Air Cutter', 'Ominous Wind', 'Roost'],
       ['Mirror Move', 'Revenge', 'Whirlwind'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-397': ensurePkmnBuilder({
     species: 'Staravia', gender: ['male', 'female'],
@@ -368,7 +370,8 @@ export const sinnohBuilder = {
       ['Liquidation', 'Bite', 'Yawn'],
       ['Rock Climb', 'Bulldoze', 'Rock Smash', 'Mud Sport'],
       ['Fury Swipes', 'Grass Knot', 'Curse'],
-    ]
+    ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-400': ensurePkmnBuilder({
     species: 'Bibarel', gender: ['male', 'female'],

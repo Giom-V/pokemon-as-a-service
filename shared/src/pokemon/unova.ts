@@ -2014,6 +2014,7 @@ export const unovaBuilder = {
       ['Shadow Ball', 'Nasty Plot'],
       ['Throat Chop', 'Focus Blast', 'Scary Face'],
       ['Snarl', 'Uproar', 'Double Team'],
+      ['Scratch', 'Sucker Punch', 'Roar'],
     ],
   }),
   'potw-571': ensurePkmnBuilder({
@@ -2040,6 +2041,7 @@ export const unovaBuilder = {
       ['Shadow Ball', 'Nasty Plot'],
       ['Throat Chop', 'Focus Blast', 'Scary Face'],
       ['Snarl', 'Hyper Voice', 'Wish'],
+      ['Grass Knot', 'Sucker Punch', 'Roar'],
     ],
   }),
   'potw-572': ensurePkmnBuilder({
@@ -3182,6 +3184,7 @@ export const unovaBuilder = {
       ['Swift', 'Double Team'],
       ['Mud Shot', 'Spikes'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-617': ensurePkmnBuilder({
     species: 'Accelgor', type1: 'Bug',

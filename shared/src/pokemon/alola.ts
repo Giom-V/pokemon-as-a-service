@@ -796,7 +796,8 @@ export const alolaBuilder = {
       ['Gunk Shot', 'Defog'],
       ['Uproar', 'Roost'],
       ['Mirror Move', 'Confide'],
-    ]
+    ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-732': ensurePkmnBuilder({
     species: 'Trumbeak', type1: 'Normal', type2: 'Flying', 
@@ -919,6 +920,7 @@ export const alolaBuilder = {
       ['Discharge', 'Bite', 'Thunder Wave'],
       ['Pounce', 'Round', 'Harden'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-737': ensurePkmnBuilder({
     species: 'Charjabug', type1: 'Bug', type2: 'Electric', 
@@ -2455,6 +2457,7 @@ export const alolaBuilder = {
       ['Teleport'],
       ['Teleport'],
       ['Teleport'],
+      ['Teleport'],
     ]
   }),
   'potw-790': ensurePkmnBuilder({
@@ -2468,6 +2471,7 @@ export const alolaBuilder = {
       
     ],
     novelMoves: [[],
+      ['Teleport'],
       ['Teleport'],
       ['Teleport'],
       ['Teleport'],
@@ -2496,6 +2500,7 @@ export const alolaBuilder = {
       ['Psychic Fangs', 'Helping Hand'],
       ['Outrage', 'Noble Roar'],
       ['Snarl', 'Wide Guard'],
+      ['Heat Crash', 'Cosmic Power'],
     ],
   }),
   'potw-792': ensurePkmnBuilder({
@@ -2520,7 +2525,8 @@ export const alolaBuilder = {
       ['Moonblast', 'Moonlight'],
       ['Night Daze', 'Helping Hand'],
       ['Heat Wave', 'Trick'],
-      ['Blizzard', 'Magic Room']
+      ['Blizzard', 'Magic Room'],
+      ['Phantom Force', 'Dazzling Gleam', 'Cosmic Power'],
     ],
   }),
   'potw-793': ensurePkmnBuilder({

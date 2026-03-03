@@ -97,9 +97,8 @@ export type PwtTrainer =
   // // 'Clover' | 'Coin' | 'Charm' (not enough pkmn)
   // Lumiose
   'Zach' | 'Yvon' | 'Xavi' | 'Rintaro' | 'Vinnie' |
-  'Tarragon' | 'Canari' | 'Gwynn' | 'Ivor' | 'Philippe' | 'Corbeau'
-  // |
-  // 'Lebanne' | 'Jacinthe' | 'Griselle' | 'Grisham' |
+  'Tarragon' | 'Canari' | 'Gwynn' | 'Ivor' | 'Philippe' | 'Corbeau' |
+  'Lebanne' | 'Jacinthe'// | 'Griselle' | 'Grisham' |
   // 'Taunie' | 'Lida' | 'Naveen'
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
@@ -1522,6 +1521,16 @@ export const PwtDialogs: TPwtDialog = {
     victory: "I am the boss, I win all battles!",
     defeat: "I am the boss, I can't believe I lost!"
   },
+  Lebanne: {
+    intro: "I must win this battle.",
+    victory: "I am the leader, I win all battles!",
+    defeat: "I am the leader, I can't believe I lost!"
+  },
+  Jacinthe: {
+    intro: "I will show you that I'm no pushover",
+    victory: "I am the leader, I win all battles!",
+    defeat: "I am the leader, I can't believe I lost!"
+  },
 }
 
 type TPwtSelection = {
@@ -2624,7 +2633,15 @@ export const PwtSelections: TPwtSelection = {
   Corbeau: {
     trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
     requirement: CATCH_CHARM_SV,
-  }
+  },
+  Lebanne: {
+    trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Jacinthe: {
+    trainerClass: ['ACE_TRAINER', 'LUMIOSE'],
+    requirement: CATCH_CHARM_SV,
+  },
 }
 
 type TPwtBattle = {
@@ -3569,9 +3586,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Seedot,
         Pk.Cacnea,
         Pk.Lileep,
-        //Pk.Turtwig
-        //Pk.Snover
-        //Pk.Tangela
+        Pk.Turtwig,
+        Pk.Snover,
+        Pk.Tangela,
         //Pk.Snivy
         //Pk.Foongus
         //Pk.Ferroseed
@@ -3772,9 +3789,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Horsea,
         Pk.Magikarp,
         Pk.Omanyte,
-        //Pk.totodile
-        //Pk.Wooper
-        //Pk.Mudkip
+        Pk.Totodile,
+        Pk.Wooper,
+        Pk.Mudkip,
         //Pk.Wailmer
         //Pk.Barboach
         //Pk.Corphis
@@ -3990,9 +4007,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Zubat,
         Pk.Aerodactyl,
         Pk.Hoppip,
-        //Pk.Taillow
-        //Pk.Starly
-        //Pk.Drifloon
+        Pk.Taillow,
+        Pk.Starly,
+        Pk.Drifloon,
         //Pk.Pidove
         //Pk.Archen
         //Pk.Ducklett
@@ -4166,9 +4183,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Phanpy,
         Pk.Gligar,
         Pk.Wooper,
-        //Pk.Rhyhorn
-        //Pk.Cubone
-        //Pk.Onix
+        Pk.Rhyhorn,
+        Pk.Cubone,
+        Pk.Onix,
         //Pk.Geodude
         //Pk.Diglett
         //Pk.Sandshrew
@@ -4379,8 +4396,8 @@ export const PwtBattles: TPwtBattle = {
         Pk.Taillow,
         Pk.Slakoth,
         Pk.Whismur,
-        //Pk.Bidoof
-        //Pk.Pikipek
+        Pk.Bidoof,
+        Pk.Pikipek,
       ]
     }
   },
@@ -4471,8 +4488,8 @@ export const PwtBattles: TPwtBattle = {
         Pk.Dwebble,
         Pk.Karrablast,
         Pk.Joltik,
-        //Pk.Shelmet
-        //Pk.Grubbin
+        Pk.Shelmet,
+        Pk.Grubbin,
       ]
     }
   },
@@ -4579,10 +4596,10 @@ export const PwtBattles: TPwtBattle = {
         Pk.Oddish,
         Pk.Tentacool,
         Pk.Gastly,
-        // Koffing
+        Pk.Koffing,
         // Sneasel-H
-        // Stunky
-        // Skorupi
+        Pk.Stunky,
+        Pk.Skorupi,
         // Croagunk
         // Venipede
         // Trubblish
@@ -4668,9 +4685,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Slowpoke,
         Pk.Gothita,
         Pk.Solosis,
+        Pk.Inkay,
         /*
         Metagross
-        Inkay
         */
       ]
     }
@@ -4764,10 +4781,10 @@ export const PwtBattles: TPwtBattle = {
         Potw(Pk.Geodude,{form:'alolan'}),
         Pk.Lileep,
         Pk.Anorith,
+        Pk.Omanyte,
+        Pk.Aerodactyl,
         /*
         Tyranitar
-        Omanyte
-        Aerodactyl
         Cranidos
         Shieldon
         Roggenrolla
@@ -5053,8 +5070,8 @@ export const PwtBattles: TPwtBattle = {
         Pk.Dratini,
         Pk.Bagon,
         Pk.Gible,
+        Pk.Tyrunt,
         /*
-        Tyrunt
         Deino,
         */
       ]
@@ -12009,7 +12026,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['megashard'],
       pokegearId: gold10P('PKGR_CORBEAU', 'PKGR_CORBEAU_GOLD'),
     }
-  },/*
+  },
   Lebanne: {
     allPokemon: [{
       species: Pokemon(P.Noivern, {variant:4}),
@@ -12022,7 +12039,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Dragalge, {variant:4}),
       heldItem: 'dragalgeite',
-    },]
+    },],
+    prizes: {
+      item: ['megashard'],
+      pokegearId: gold10P('PKGR_LEBANNE', 'PKGR_LEBANNE_GOLD'),
+    }
   },
   Jacinthe: {
     allPokemon: [{
@@ -12038,8 +12059,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Clefable, {variant:4}),
       heldItem: 'clefableite',
-    },]
-  },
+    },],
+    prizes: {
+      item: ['megashard'],
+      pokegearId: gold10P('PKGR_JACINTHE', 'PKGR_JACINTHE_GOLD'),
+    }
+  },/*
   Griselle: {
     allPokemon: [{
       species: Pokemon(P.Talonflame, {variant:5}),
@@ -13968,7 +13993,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
   },
   PKGR_MELONY: {
     key: 'melony', name: 'Melony', subtitle: 'Gym Leader',
-    body: 'Grass-type gym leader of Galar.',
+    body: 'Ice-type gym leader of Galar.',
     color: 'silver', image: '/images/sprites/trading/melony-silver.png',
     pic: '/images/sprites/quests/face-melony.png',
     description: 'Ask them about Pokémon.',
@@ -14655,7 +14680,27 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     suggestedPrompts: ['Ask me about Pokémon'],
     systemPrompt: buildSystemPrompt('Corbeau',
         `The leader of the Rust Syndicate, a group of thieves operating in Lumiose City.`)
-  }
+  },
+  PKGR_LEBANNE: {
+    key: 'lebanne', name: 'Lebanne', subtitle: 'Lumiose SBC',
+    body: 'Member of the Society of Battle Connoisseurs.',
+    color: 'silver', image: '/images/sprites/trading/lebanne-silver.png',
+    pic: '/images/sprites/quests/face-lebanne.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Lebanne',
+        `Member of the Society of Battle Connoisseurs`)
+  },
+  PKGR_JACINTHE: {
+    key: 'jacinte', name: 'Jacinte', subtitle: 'Lumiose SBC',
+    body: 'Head of the Society of Battle Connoisseurs.',
+    color: 'silver', image: '/images/sprites/trading/jacinte-silver.png',
+    pic: '/images/sprites/quests/face-jacinte.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Jacinte',
+        `Head of the Society of Battle Connoisseurs`)
+  },
   /*
   */
 }
@@ -15276,6 +15321,8 @@ TradingCardRegistry['PKGR_GWYNN_GOLD'] = buildGoldCard('PKGR_GWYNN')
 TradingCardRegistry['PKGR_IVOR_GOLD'] = buildGoldCard('PKGR_IVOR')
 TradingCardRegistry['PKGR_PHILIPPE_GOLD'] = buildGoldCard('PKGR_PHILIPPE')
 TradingCardRegistry['PKGR_CORBEAU_GOLD'] = buildGoldCard('PKGR_CORBEAU')
+TradingCardRegistry['PKGR_LEBANNE_GOLD'] = buildGoldCard('PKGR_LEBANNE')
+TradingCardRegistry['PKGR_JACINTHE_GOLD'] = buildGoldCard('PKGR_JACINTHE')
 
 
 

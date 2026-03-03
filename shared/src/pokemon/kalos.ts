@@ -1357,6 +1357,7 @@ export const kalosBuilder = {
       ['Rock Slide', 'Outrage', 'Mist'],
       ['High Horsepower', 'Curse'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-697': ensurePkmnBuilder({
     species: 'Tyrantrum', type1: 'Rock', type2: 'Dragon', 

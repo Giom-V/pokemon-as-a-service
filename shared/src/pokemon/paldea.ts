@@ -2008,8 +2008,9 @@ export const paldeaBuilder = {
       ['Boomburst', 'Wish'],
       ['Psychic Noise', 'Thunder Fang', 'Disable'],
       ['Ice Punch', 'Sunny Day'],
-      // ['Boomburst', 'Perish Song'],
       ['Misty Explosion', 'Noble Roar'],
+      // FIME: Perish Song
+      ['Boomburst', /*'Perish Song'*/],
     ],
   }),
   'potw-986': ensurePkmnBuilder({
@@ -2144,6 +2145,7 @@ export const paldeaBuilder = {
       ['Chilling Water', 'Swift', 'Snowscape'],
       ['Air Cutter', 'Electric Terrain'],
       ['Present', 'Encore'],
+      ['Freeze-Dry', 'Play Rough', 'Endure'],
     ],
   }),
   'potw-992': ensurePkmnBuilder({

@@ -3989,6 +3989,7 @@ export const kantoBuilder = {
       ['Bulldoze', 'Rock Slide', 'Focus Energy'],
       ['Bonemerang', 'Brutal Swing', 'Growl'],
     ],
+    shadowMoves: ['Shadow Rush'],
     spDefense: 50,
     spAttack: 40,
     hp: 50,
@@ -4174,6 +4175,7 @@ export const kantoBuilder = {
       ['Acid', 'Uproar', 'Poison Gas'],
       ['Stockpile', 'Spit Up', 'Swallow'],
     ],
+    shadowMoves: ['Shadow Rush'],
     spDefense: 45,
     spAttack: 60,
     tiers: ['Tiny Cup', 'Sky Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'],
@@ -5029,7 +5031,7 @@ export const kantoBuilder = {
     spDefense: 48,
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 4,
-    novelMoves: [[], [], [], [], []] // var4
+    novelMoves: [[], [], [], [], [], []] // var5
   }),
   "potw-133": ensurePkmnBuilder({
     move: ["Return"],

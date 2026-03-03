@@ -1637,14 +1637,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'loyalThree2',
-  badge: 'potw-1014-shiny',
-  boss: Potw(P.Okidogi, {shiny: true, var: 2}),
-  title: 'Mightiest Shiny Loyal Three',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'ogerpon3',
+  badge: 'potw-1017-shiny',
+  boss: Potw(P.Ogerpon, {shiny: true, var: 3}),
+  title: 'Mightiest Ogerpon',
   count: 1_000_000,
-  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against the Mightiest Shiny Loyal Three.']
+  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against the Mightiest Shiny Ogerpon.']
 }]
 
 
