@@ -11510,7 +11510,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
-    power: 0.7,
+    power: 0,
     type: 'Normal',
     flavor: 'Items on the field are removed. The user feels better having cleaned.',
     aoe: 'Self', zMoveFx: 'AccBuff1',
