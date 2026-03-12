@@ -752,7 +752,7 @@ export const raid_select = functions.runWith(raidSelectRuntime).https.onCall(asy
                 throw new functions.https.HttpsError('failed-precondition',
                   `Your selected Pkmn does not fit recommendation`)
               }
-  
+
               delete raid.players[slotLdap]
             }
             if (item) {
@@ -1557,6 +1557,28 @@ export const raid_remove = functions.https.onCall(async (data: F.RaidRemove.Req,
     ['playerList']: FieldValue.arrayRemove(playerId)
   })
 
+  if(raid.isPublic) {
+    await db.runTransaction(async transaction => {
+      const publicRef = db.collection('raids').doc('_public')
+      const publicDoc = await transaction.get<PublicRaidsDoc>(publicRef)
+      const {list} = publicDoc.data()
+
+      const listIndex = list.findIndex(entry => entry.id === raidId)
+
+      if (listIndex > -1) {
+        list[listIndex].players = raid.playerList.length - 1
+      } else {
+        list.unshift({
+          boss: raid.boss,
+          id: raidId,
+          rating: raid.rating,
+          players: raid.playerList.length - 1,
+        })
+      }
+      await transaction.update<PublicRaidsDoc>(publicRef, {list})
+    })
+  }
+
   return {
     removed: true,
   }
@@ -1913,7 +1935,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
         state: CREATED,
         timestamp: FieldValue.serverTimestamp(),
       })
-  
+
       const hostDoc = await db.collection('users').doc(raid.host).get()
       const hostData = hostDoc.data() as Users.Doc
       try {
