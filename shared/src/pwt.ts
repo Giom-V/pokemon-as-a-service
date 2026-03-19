@@ -13653,7 +13653,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
   },
   PKGR_SYCAMORE: {
     key: 'sycamore', name: 'Sycamore', subtitle: 'Professor',
-    body: 'She is a skilled Mega Evolution trainer.',
+    body: 'A professor from Kalos who specializes in Mega Evolution.',
     color: 'silver', image: '/images/sprites/trading/sycamore-silver.png',
     pic: '/images/sprites/quests/face-sycamore.png',
     description: 'Ask them about Pokémon.',
