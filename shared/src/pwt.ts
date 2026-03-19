@@ -14692,13 +14692,13 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
         `Member of the Society of Battle Connoisseurs`)
   },
   PKGR_JACINTHE: {
-    key: 'jacinte', name: 'Jacinte', subtitle: 'Lumiose SBC',
+    key: 'jacinthe', name: 'Jacinthe', subtitle: 'Lumiose SBC',
     body: 'Head of the Society of Battle Connoisseurs.',
     color: 'silver', image: '/images/sprites/trading/jacinte-silver.png',
     pic: '/images/sprites/quests/face-jacinte.png',
     description: 'Ask them about Pokémon.',
     suggestedPrompts: ['Ask me about Pokémon'],
-    systemPrompt: buildSystemPrompt('Jacinte',
+    systemPrompt: buildSystemPrompt('Jacinthe',
         `Head of the Society of Battle Connoisseurs`)
   },
   /*
