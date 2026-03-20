@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { Users } from './db-types'
 import {Berry, ITEMS, ItemId, BerryId, FertilizerId } from '../../shared/src/items-list'
@@ -12,14 +12,13 @@ import { F, BerryPlot } from '../../shared/src/server-types'
 import { accomodateResearch } from './research-quests'
 import { assignMarks } from '../../shared/src/ribbon-marks'
 import { getForecast } from './location'
-import { RuntimeOptions } from 'firebase-functions'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
 const berryFarmOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 
 interface BerryEntry {
   item: BerryId,
@@ -315,7 +314,7 @@ export const berry_harvest = functions.runWith(berryFarmOptions).https.onCall(as
 const berryFertilizeOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const berry_fertilize = functions.runWith(berryFertilizeOptions).https.onCall(async (data: F.BerryFertilize.Req, context): Promise<F.BerryFertilize.Res> => {
   const userId = context.auth!.uid
   const dataFertilizer = (() => {

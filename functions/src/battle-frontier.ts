@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import * as Utils from './utils' 
 import * as Pkmn from './../../shared/src/pokemon'

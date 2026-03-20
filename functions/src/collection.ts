@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { Badge, DEFAULT_TAGS, Tag } from '../../shared/src/badge3';
 import * as Utils from './utils';
@@ -32,7 +32,6 @@ import isDemo from '../../shared/src/platform/isDemo'
 import { myPokemon } from '../../shared/src/badge-inflate'
 import spacetime from 'spacetime'
 import {assignMarks} from '../../shared/src/ribbon-marks'
-import { RuntimeOptions } from 'firebase-functions';
 import {isAdmin} from './platform/game-config'
 import { updatePlayerAchievements } from './achievement-tracker';
 
@@ -48,7 +47,7 @@ interface Egg {
 const hatchRuntime = {
   timeoutSeconds: 90,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const hatch = functions.runWith(hatchRuntime).https.onCall(async (data: F.Hatch.Req, context): Promise<F.Hatch.Res> => {
   const userId = context.auth!.uid
   const {key} = data
@@ -135,7 +134,7 @@ const lureBallMapping: Record<LureId, PokeballId[]> = {
 const throwRuntime = {
   timeoutSeconds: 90,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 
 exports.throw = functions.runWith(throwRuntime).https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res | F.Throw.DebugRes> => {
   if (!context.auth) {
@@ -548,7 +547,7 @@ const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
 const releaseRuntime = {
   timeoutSeconds: 540,
   memory: '2GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const release = functions.runWith(releaseRuntime).https
 .onCall(async (data: F.Release.Req, context): Promise<F.Release.Res> => {
   const userId = context.auth!.uid

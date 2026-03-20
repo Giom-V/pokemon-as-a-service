@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { MATCH_GTS } from '../../shared/src/badge2'
 import { Users } from './db-types';

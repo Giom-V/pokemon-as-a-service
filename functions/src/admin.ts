@@ -1,11 +1,10 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { LEGENDARY_ITEM_QUESTS } from './../../shared/src/quests'
 import { HiddenItemDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { calculateNetWorth } from './users.utils'
 import {salamander, SalamanderRef} from '@fleker/salamander'
-import { RuntimeOptions } from 'firebase-functions';
 import { optionallyRecycle } from './recycler';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { sendNotification } from './notifications';
@@ -18,7 +17,7 @@ const db = salamander(admin.firestore())
 const adminDispenseCron = {
   timeoutSeconds: 540,
   memory: '1GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async () => {
   // Function has 1 GB memory, so can hold a limited number of users at a time
   await forEveryUser(['items.pokeball', '<', 200], async (_, ref) => {
@@ -66,7 +65,7 @@ export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.s
 const adminRecycleLegendariesCron = {
   timeoutSeconds: 540,
   memory: '2GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
     .pubsub.schedule('0 0 1 */1 *').onRun(async () => {
 
@@ -123,7 +122,7 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
 const adminForbesCronRuntime = {
   timeoutSeconds: 540,
   memory: '1GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
@@ -156,7 +155,7 @@ export const admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
 const adminHiddenCronRuntime = {
   timeoutSeconds: 540,
   memory: '1GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const admin_hidden_id_cleanup = functions.runWith(adminHiddenCronRuntime).pubsub.schedule('0 0 * * 3').onRun(async() => {
   // This function will read in every hidden ID for every user. It will see if that ID should
   // be archived (mystery != true || active != true) and will remove from the user's main doc
@@ -307,7 +306,7 @@ export async function forEveryUser(callback: IterativeCallback | any[], altCallb
 const adminNotifyCron = {
   timeoutSeconds: 540,
   memory: '1GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 // Fifteen past every hour
 export const admin_notify_cron = functions.runWith(adminNotifyCron).pubsub.schedule('15 */1 * * *').onRun(async () => {
   // Notify when berries are ready

@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT, ItemId } from '../../shared/src/items-list'
 import { getMaxItemsToBuy } from './mart.utils'

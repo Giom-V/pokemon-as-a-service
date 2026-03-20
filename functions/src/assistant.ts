@@ -1,6 +1,6 @@
 // Generate API key via MakerSuite
 import {key} from './palm.key'
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import { F } from '../../shared/src/server-types'
 import { DbTradeRoom, Users } from './db-types';
 import { ITEMS } from '../../shared/src/items-list';

@@ -3,7 +3,7 @@ import { BadgeId } from '../../shared/src/pokemon/types'
 import {ResearchParams, ACTIVE_RESEARCH} from '../../shared/src/research'
 
 import * as admin from 'firebase-admin'
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import { randomItem } from "./utils";
 import { ItemId } from '../../shared/src/items-list';
 import { salamander } from "@fleker/salamander";

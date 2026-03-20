@@ -3,7 +3,7 @@ import { BATTLE_TIERS, Rules, canBeginnersCup } from '../../shared/src/battle-ti
 import { BattleStadium, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { STADIUM_REWARDS } from './platform/game-config'
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
 import { TeamsBadge } from './../../shared/src/badge2';
@@ -11,7 +11,6 @@ import * as Pkmn from './../../shared/src/pokemon'
 import { getLocation } from './location'
 import { addPokemon, calculateNetWorth, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils'
 import { salamander } from '@fleker/salamander'
-import { RuntimeOptions } from 'firebase-functions'
 import { forEveryUser } from './admin'
 import { ITEMS, ItemId } from '../../shared/src/items-list'
 import { Badge } from '../../shared/src/badge3'
@@ -112,7 +111,7 @@ const handleInBattleEvolution = async (t: admin.firestore.Transaction, user: Use
 const battleStadiumOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const battle_stadium = functions.runWith(battleStadiumOptions)
     .https.onCall(async (data: F.BattleStadium.Req, context): Promise<F.BattleStadium.Res> => {
   const userId = context.auth!.uid;
@@ -831,7 +830,7 @@ async function raidStats() {
 const battleStadiumLeaderboardCron = {
   timeoutSeconds: 360,
   memory: '2GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 const allSettled = require('promise.allsettled');
 export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderboardCron).pubsub.schedule('0 0 * * 3').onRun(async () => {
   const today = new Date()

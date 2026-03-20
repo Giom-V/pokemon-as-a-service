@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { salamander } from '@fleker/salamander';
 import {Badge} from '../../shared/src/badge3'

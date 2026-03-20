@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import {F, Users, AuctionListing, AuctionState, PublicAuction} from '../../shared/src/server-types'
 import {CATCH_CHARM_SV} from '../../shared/src/quests'

@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { Badge, Pokemon } from '../../shared/src/badge3';
 import { ItemEntry } from './items';
@@ -18,7 +18,6 @@ import { Ditto } from '../../shared/src/gen/type-pokemon-ids';
 import { F } from '../../shared/src/server-types';
 import * as I from '../../shared/src/gen/type-pokemon-ids';
 import { getLocation } from './location';
-import { RuntimeOptions } from 'firebase-functions';
 
 const db = admin.firestore()
 
@@ -107,7 +106,7 @@ export async function getDayCareHistory(userId) {
 const daycareRuntime = {
   timeoutSeconds: 90,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const daycare = functions.runWith(daycareRuntime).https.onCall(async (data: F.Daycare.Req, context): Promise<F.Daycare.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')

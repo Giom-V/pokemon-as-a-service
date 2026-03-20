@@ -1,6 +1,6 @@
 // Set of functions relating to the creation and handling of private trade rooms
 
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { GtsEntry } from './gts'
 import { DbTradeRoom, Users } from './db-types';

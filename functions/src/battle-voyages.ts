@@ -1,5 +1,4 @@
-import * as functions from 'firebase-functions'
-import { RuntimeOptions } from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { salamander } from '@fleker/salamander'
 import { DbRaid, Users } from './db-types'
@@ -30,7 +29,7 @@ const FieldValue = admin.firestore.FieldValue
 const voyageCreateOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const voyage_create = functions.runWith(voyageCreateOptions).https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
   const {uid} = context.auth!
   const userRef = db.collection('users').doc(uid)
@@ -214,7 +213,7 @@ export async function voyageSelectPreconditionCheck(voyage: Doc, user: Users.Doc
 const voyageSelectOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const voyage_select = functions.runWith(voyageSelectOptions).https.onCall(async (data: F.VoyageSelect.Req, context): Promise<F.VoyageSelect.Res> => {
   const {uid} = context.auth!
   return await db.runTransaction(async t => {
@@ -694,7 +693,7 @@ export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Re
 const voyageCompletionCron = {
   timeoutSeconds: 540,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const voyage_completion_cron = functions.runWith(voyageCompletionCron)
     .pubsub.schedule('30 * * * *').onRun(async () => {
   // ~1 day
@@ -765,7 +764,7 @@ export const voyage_completion_cron = functions.runWith(voyageCompletionCron)
 const voyageClaimOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const voyage_claim = functions.runWith(voyageClaimOptions).https.onCall(async (data: F.VoyageClaim.Req, context): Promise<F.VoyageClaim.Res> => {
   const userId = context.auth!.uid
   const {voyageId} = data

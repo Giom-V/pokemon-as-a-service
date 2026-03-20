@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { salamander } from '@fleker/salamander'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
@@ -9,7 +9,6 @@ import { Users } from './db-types';
 import { addPokemon, hasPokemon, removePokemon } from './users.utils';
 import { get } from '../../shared/src/pokemon';
 import * as A from './adventure-log'
-import { RuntimeOptions } from 'firebase-functions';
 
 const db = salamander(admin.firestore())
 
@@ -39,7 +38,7 @@ function isV1Format(badgeId: string) {
 const bankRuntime = {
   timeoutSeconds: 540,
   memory: '2GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 
 /**
  * Basic LIST/GET operation for system cold storage.

@@ -1,10 +1,9 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import { GROUP_BADGE_ID, MAIL_BADGES } from '../platform/game-config';
 import { HiddenItemDoc, UnownDoc, Users } from '../db-types';
 import { google } from 'googleapis';
 import * as P from './../../../shared/src/gen/type-pokemon'
 import { addPokemon } from '../users.utils'
-import { RuntimeOptions } from 'firebase-functions';
 import { getValidBadges } from '../../../shared/src/valid-badges';
 import { Potw } from '../../../shared/src/badge2'
 import {PokemonForm, PokemonId} from '../../../shared/src/pokemon/types'
@@ -280,7 +279,7 @@ async function syncBadgesToSheet(auth) {
 const adminSyncCron = {
   timeoutSeconds: 540,
   memory: '2GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async () => {
   await authorize(require('../../../sheets-credentials.json'));
   await db.collection('admin').doc('cron').update({

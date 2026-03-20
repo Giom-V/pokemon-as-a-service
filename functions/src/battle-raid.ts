@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import spacetime from 'spacetime'
 import {salamander} from '@fleker/salamander'
@@ -18,7 +18,6 @@ import { Inventory } from './../../shared/src/battle/inventory';
 import {Pokemon} from './../../shared/src/battle/types'
 import { ConditionMap } from './../../shared/src/battle/status';
 import { targetSelection, moveSelection, statAdjustment } from './../../shared/src/battle/natures'
-import { RuntimeOptions } from 'firebase-functions';
 import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, violatesRoomSize, raidBattleSettings, getPityCount, raidSelectPreconditionCheck } from './battle-raid.utils';
 import { getLocation } from './location';
 import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses, bossHeldItem } from '../../shared/src/raid-bosses';
@@ -134,7 +133,7 @@ const checkShiny = (raid) => {
 const raidCreateOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const raid_create = functions.runWith(raidCreateOptions).https.onCall(async (data, context) => {
   const host = context.auth!.uid
   const {rating} = data
@@ -593,7 +592,7 @@ async function handleStringSelectRecommendation(data: F.RaidSelect.StringSelect,
 const raidSelectRuntime = {
   timeoutSeconds: 90,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const raid_select = functions.runWith(raidSelectRuntime).https.onCall(async (data: F.RaidSelect.Req, context): Promise<F.RaidSelect.Res> => {
   const userId = context.auth!.uid
   if ('recommendedSpecies' in data) {
@@ -1065,7 +1064,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
 const raidStartRuntime = {
   timeoutSeconds: 240,
   memory: '512MB',
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId, override} = data
@@ -1405,7 +1404,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
 const raidClaimRuntime = {
   timeoutSeconds: 90,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const raid_claim = functions.runWith(raidClaimRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId} = data
@@ -1660,7 +1659,7 @@ export const raid_list = functions.runWith(raidCreateOptions).https.onCall(async
 const raidDispenseRuntime = {
   timeoutSeconds: 540,
   memory: '2GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 // Daily, 1AM GMT
 export const raid_dispense = functions.runWith(raidDispenseRuntime)
     .pubsub.schedule('0 1 */1 * *').onRun(async () => {
@@ -1794,7 +1793,7 @@ export const raid_history = functions.https.onCall(async (_, context) => {
 const raidPublicRemoveCron = {
   timeoutSeconds: 540,
   memory: '1GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .pubsub.schedule('0 1,7,13,19 */1 * *').onRun(async () => {
   // Run through all expired raids, refund

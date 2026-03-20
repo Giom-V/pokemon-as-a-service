@@ -1,6 +1,5 @@
 import * as admin from 'firebase-admin'
-import * as functions from 'firebase-functions'
-import { RuntimeOptions } from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import {authorizeLegacy} from './vendor/google-tasks'
 import { google } from 'googleapis';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
@@ -258,7 +257,7 @@ async function getDayCareStats(after) {
 const adminStatsCronRuntime = {
   timeoutSeconds: 540,
   memory: '2GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
     .pubsub.schedule('0 0 */1 * 3').onRun(async () => {
 

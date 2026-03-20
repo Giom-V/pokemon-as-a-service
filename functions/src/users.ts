@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import { TeamsBadge } from '../../shared/src/badge2';
 import { getDayCareHistory } from './day-care';
@@ -16,7 +16,6 @@ import { F } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
 import { Badge, fromPersonality } from '../../shared/src/badge3';
 import { obtainUsernameFromEmail, verifyUserEmail } from './vendor/google-tasks'
-import { RuntimeOptions } from 'firebase-functions';
 
 const db = salamander(admin.firestore())
 // const auth = admin.auth()
@@ -172,7 +171,7 @@ export const npc = functions.https.onCall(async (data, context) => {
 const userDowsingOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const user_dowsing = functions.runWith(userDowsingOptions).https.onCall(async (_, context): Promise<F.UserDowsing.Res> => {
   const userId = context.auth!.uid
 
@@ -276,7 +275,7 @@ export function toRequirements(uid: string, user: Users.Doc, location: Location)
 const userPokedexOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const user_pokedex = functions.runWith(userPokedexOptions).https.onCall(async (_, context) => {
   const userId = context.auth!.uid
 
@@ -527,7 +526,7 @@ export const user_adventurelog_clear = functions.https.onCall(async (data, conte
 const userLocationOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const user_location = functions.runWith(userLocationOptions).https.onCall(async (data: F.UserLocation.Req, context): Promise<F.UserLocation.Res> => {
   const userId = context.auth!.uid
   const {location} = data
@@ -633,7 +632,7 @@ export const fcm_manage = functions.runWith(userLocationOptions).https.onCall(as
 const userHistory = {
   timeoutSeconds: 540,
   memory: '2GB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const user_history = functions.runWith(userHistory).https.onCall(async (data: F.UserHistory.Req, context): Promise<F.UserHistory.Res> => {
   const userId = context.auth!.uid
   const oneWeek = 1000 * 60 * 60 * 24 * 7

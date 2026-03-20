@@ -1,4 +1,4 @@
-import * as functions from 'firebase-functions'
+import * as functions from 'firebase-functions/v1'
 import * as admin from 'firebase-admin'
 import * as Sprite from '../../shared/src/sprites'
 import { ITEMS, ItemId } from '../../shared/src/items-list'
