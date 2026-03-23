@@ -453,7 +453,7 @@ const logDrain = (caster: Pokemon, damage: number, ratio: number) => {
 
 export const APPLY_STATUS = (target: Pokemon, status: StatusId, msg?: string) => {
   if (target.heldItemKey === 'covertcloak') return new Log()
-  
+
   if (!target.status) {
     target.status = {...StatusMap[status]}
     const log = new Log()
@@ -2179,19 +2179,19 @@ export const Movepool: Movepool = {
         const shuffle = (array) => {
           // https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
           let currentIndex = array.length,  randomIndex;
-        
+
           // While there remain elements to shuffle...
           while (0 !== currentIndex) {
-        
+
             // Pick a remaining element...
             randomIndex = Math.floor(Math.random() * currentIndex);
             currentIndex--;
-        
+
             // And swap it with the current element.
             [array[currentIndex], array[randomIndex]] = [
               array[randomIndex], array[currentIndex]];
           }
-        
+
           return array;
         }
         const shuffledTypes: Type[] = shuffle(types)
@@ -5541,7 +5541,7 @@ export const Movepool: Movepool = {
           targetMove = Array.isArray(target.move) ? target.move : [target.move]
         }
       }
-      return new Log() 
+      return new Log()
         .add(`${target.species} had moves locked away`)
     }
   },
@@ -6560,11 +6560,11 @@ export const Movepool: Movepool = {
       const newMove = randomItem(Object.values(Movepool).filter(x => x.power <= 100)) as Move
       Object.assign(move, newMove)
       log.add(`${caster.species} wagged its fingers`)
-      if (newMove.onGetType) {
+      if (move.onGetType) {
         // Hidden Power needs this additional step
-        newMove.onGetType(input.caster, input.field, newMove)
+        move.onGetType(input.caster, input.field, move)
       }
-      log.push(newMove.onBeforeMove?.(input))
+      log.push(move.onBeforeMove?.(input))
       return log
     },
     onAfterMove: nop,
@@ -11316,7 +11316,7 @@ export const Movepool: Movepool = {
     aoe: 'Nearby Opponents',
     onBeforeMove: (inp) => {
       if (inp.target.type1 === 'Flying' ||
-          inp.target.type2 === 'Flying' || 
+          inp.target.type2 === 'Flying' ||
           getCondition(inp.target, 'Float') ||
           getCondition(inp.target, 'FloatUnintentional') ||
           getCondition(inp.target, 'InAir')
@@ -11684,7 +11684,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: ({target, field}) => {
       if (Math.random() >= 0.8) return new Log()
-    
+
       const p = Math.random();
       if (p < 1/3 && field.weather.name !== 'Heat Wave') {
         return APPLY_STATUS(target, 'Frozen',
