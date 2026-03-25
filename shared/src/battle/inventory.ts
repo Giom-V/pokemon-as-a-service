@@ -33,7 +33,7 @@ const itemTechnicalMachine = (move: MoveId) => {
         }
       }
 
-      const tmMove = Movepool[move]
+      const tmMove = {...Movepool[move]}
       let replaced = false
       for (let i = 0; i < caster.movepool.length; i++) {
         if (caster.movepool[i].type === tmMove.type) {
@@ -777,7 +777,7 @@ export const Inventory: Inventory = {
         // No recoil if no damage done
         return logDamage(caster, caster.totalHp / 10, true)
       }
-      return new Log() 
+      return new Log()
     },
   },
   lightball: {
@@ -1498,7 +1498,7 @@ export const Inventory: Inventory = {
   gardevoirite: {
     onEnterBattle: (caster) => {
       return performMegaEvolution(caster, P.Gardevoir)
-    },    
+    },
   },
   venusaurite: {
     onEnterBattle: (caster) => {
@@ -2212,7 +2212,7 @@ export const Inventory: Inventory = {
         movepool: caster.movepool,
       }
       const powers = caster.movepool.map(mp => {
-        return maxMovePower(mp.power, mp.accuracy)        
+        return maxMovePower(mp.power, mp.accuracy)
       })
       log.push(APPLY_TEMP_STATUS(caster, dyna, `${caster.species} dynamaxed!`))
       caster.move = getMaxMoveset(caster.move)
@@ -2250,7 +2250,7 @@ export const Inventory: Inventory = {
         movepool: caster.movepool,
       }
       const powers = caster.movepool.map(mp => {
-        return maxMovePower(mp.power, mp.accuracy)        
+        return maxMovePower(mp.power, mp.accuracy)
       })
       log.push(APPLY_TEMP_STATUS(caster, dyna, `${caster.species} gigantamaxed!`))
       caster.move = getMaxMoveset(caster.move, hasGmax.gmaxMove)
@@ -2287,7 +2287,7 @@ export const Inventory: Inventory = {
         movepool: caster.movepool,
       }
       const powers = caster.movepool.map(mp => {
-        return maxMovePower(mp.power, mp.accuracy)        
+        return maxMovePower(mp.power, mp.accuracy)
       })
       log.push(APPLY_TEMP_STATUS(caster, dyna, `${caster.species} gigantamaxed!`))
       caster.move = getMaxMoveset(caster.move)
