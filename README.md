@@ -80,3 +80,10 @@ Modify `dowsingAll.js`
 
 `yarn dowse`
 `yarn dowse:deploy`
+
+## Automation
+-   [Design.md](file:///usr/local/google/home/giom/Code%20workspaces/pokemon-of-the-week/Design.md): Design documentation for the automation scripts.
+-   [scripts/pokemon/pokemon_v3.js](file:///usr/local/google/home/giom/Code%20workspaces/pokemon-of-the-week/scripts/pokemon/pokemon_v3.js) (V3): The latest automation script with centralized logging and quest tracking.
+-   [scripts/pokemon/config.js](file:///usr/local/google/home/giom/Code%20workspaces/pokemon-of-the-week/scripts/pokemon/config.js): Centralized configuration for the automation scripts.
+
+To run the automation, open the browser console and paste the content of `scripts/pokemon/pokemon_v3.js`.
